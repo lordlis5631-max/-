@@ -21,6 +21,12 @@ html[data-theme=dark]{color-scheme:dark;--bg:#0f1e29;--paper:#182d3d;--ink:#eaf3
 @media(max-width:720px){body.task{padding-bottom:88px}.task .dock{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 -6px 20px #16364d10}.task .dock .back-btn{flex:0 0 auto}.task .task-bottom{padding-bottom:12px}.task .panel{padding-bottom:18px}}
 @media(max-width:360px){.brand strong{font-size:.75rem;max-width:87px}.brand .logo{width:34px;height:34px;flex-shrink:0}.top{gap:6px}.tools .btn{padding:9px 8px}.wrap{padding:0 9px}.task .panel{padding-left:10px;padding-right:10px}.field{padding-left:9px;padding-right:9px}.task-meta>button{min-width:84px}.phrase{font-size:1.35rem}.stats{gap:8px}.modal-nav .nav-item{min-width:0}}
 @media(max-width:720px){.field input,#student-name,.result-text{font-size:16px!important}.task .dock{z-index:8}body.task{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}.field{scroll-margin-bottom:100px}.field input{scroll-margin-bottom:120px}.header{padding-top:env(safe-area-inset-top,0px)}}
+
+/* A clear, redundant highlight; remains readable without relying only on colour. */
+.target-word{color:#123a40;background:#c9ecea;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em;text-decoration-color:#087983;padding:.03em .09em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html[data-theme=dark] .target-word{color:#edfffc;background:#285f63;text-decoration-color:#a2f0e9}
+@media(max-width:720px){.target-word{text-underline-offset:.14em;text-decoration-thickness:2px}.phrase{overflow-wrap:anywhere}}
+@media print{.target-word{color:#000;background:none;text-decoration-color:#000}}
 </style>
 </head>
 <body class="home">
@@ -44,7 +50,7 @@ const BLOCKS=[
   "id": "noun",
   "short": "Имя существительное",
   "title": "Повторяем признаки существительного",
-  "desc": "Начальная форма, одушевлённость, собственность, род, склонение, число и падеж.",
+  "desc": "Начальная форма, собственное или нарицательное, одушевлённость, род, склонение, число и падеж.",
   "tag": "Повторение",
   "rule": [
    [
@@ -246,6 +252,9 @@ const QUESTIONS=[
     "explain": "Берёза — ж. р. на -а.",
     "hint": "Поставь в И. п. ед. ч., проверь род и окончание."
    }
+  ],
+  "targets": [
+   "берёзе"
   ]
  },
  {
@@ -285,12 +294,15 @@ const QUESTIONS=[
     "explain": "Уфа — ж. р. на -а.",
     "hint": "Поставь в И. п. ед. ч., проверь род и окончание."
    }
+  ],
+  "targets": [
+   "Уфа"
   ]
  },
  {
   "id": "noun-3",
   "block": "noun",
-  "title": "Разбери выделенное слово",
+  "title": "Разбери слово «щенка»",
   "phrase": "Мы встретили щенка.",
   "fields": [
    {
@@ -324,6 +336,9 @@ const QUESTIONS=[
     "hint": "Одно животное в И. п.",
     "accept": []
    }
+  ],
+  "targets": [
+   "щенка"
   ]
  },
  {
@@ -369,6 +384,9 @@ const QUESTIONS=[
     "explain": "Вспоминали о чём? О ночи.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "ночи"
   ]
  },
  {
@@ -413,6 +431,9 @@ const QUESTIONS=[
     "explain": "Над чем? Морями — Т. п.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "морями"
   ]
  },
  {
@@ -454,6 +475,9 @@ const QUESTIONS=[
     "explain": "Дядя — общее название, не имя.",
     "hint": "Это индивидуальное название или название целого класса предметов?"
    }
+  ],
+  "targets": [
+   "Дядя"
   ]
  },
  {
@@ -498,6 +522,9 @@ const QUESTIONS=[
     "explain": "У существительного «ножницы» нет формы ед. ч.",
     "hint": "Поставь в начальную форму и подставь «он мой», «она моя», «оно моё»."
    }
+  ],
+  "targets": [
+   "ножницами"
   ]
  },
  {
@@ -535,6 +562,9 @@ const QUESTIONS=[
     "explain": "Беседовал с кем? С учениками.",
     "hint": "Одна или несколько персон? С кем?"
    }
+  ],
+  "targets": [
+   "учениками"
   ]
  },
  {
@@ -554,6 +584,9 @@ const QUESTIONS=[
     "explain": "Горячий характеризует температуру.",
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    }
+  ],
+  "targets": [
+   "Горячий"
   ]
  },
  {
@@ -573,6 +606,9 @@ const QUESTIONS=[
     "explain": "Стена из камня — материал.",
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    }
+  ],
+  "targets": [
+   "Каменная"
   ]
  },
  {
@@ -592,6 +628,9 @@ const QUESTIONS=[
     "explain": "Кошка чья? Бабушкина.",
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    }
+  ],
+  "targets": [
+   "Бабушкина"
   ]
  },
  {
@@ -622,6 +661,10 @@ const QUESTIONS=[
     "explain": "Голос звонкий, чистый — переносное значение.",
     "hint": "Голос не сделан из металла."
    }
+  ],
+  "targets": [
+   "Серебряная",
+   "Серебряный"
   ]
  },
  {
@@ -638,7 +681,7 @@ const QUESTIONS=[
     "accept": []
    },
    {
-    "label": "Какой разряд?",
+    "label": "Какой разряд у прилагательного «высокий»?",
     "answer": "Качественное",
     "options": [
      "Качественное",
@@ -649,7 +692,7 @@ const QUESTIONS=[
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    },
    {
-    "label": "Какой падеж?",
+    "label": "Какой падеж у прилагательного в предложении?",
     "answer": "Дательный",
     "options": [
      "Именительный",
@@ -662,6 +705,9 @@ const QUESTIONS=[
     "explain": "К башне (какой?) высокой — Д. п.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "(высокий)"
   ]
  },
  {
@@ -688,6 +734,9 @@ const QUESTIONS=[
     "explain": "Письмо мамы — принадлежность.",
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    }
+  ],
+  "targets": [
+   "(мамин)"
   ]
  },
  {
@@ -737,6 +786,9 @@ const QUESTIONS=[
     "explain": "Над полями (какими?) зимними — мн. ч., Т. п.",
     "hint": "Во мн. ч. у прилагательного нет рода."
    }
+  ],
+  "targets": [
+   "зимними"
   ]
  },
  {
@@ -765,6 +817,10 @@ const QUESTIONS=[
     "explain": "Мальчик каков? Смел.",
     "hint": "Ответ на вопрос каков?"
    }
+  ],
+  "targets": [
+   "Смелый",
+   "смел"
   ]
  },
  {
@@ -795,6 +851,9 @@ const QUESTIONS=[
     "explain": "Дорога — ж. р., длинна согласуется с ней.",
     "hint": "Для прилагательного во множественном числе род не определяем."
    }
+  ],
+  "targets": [
+   "длинна"
   ]
  },
  {
@@ -827,6 +886,9 @@ const QUESTIONS=[
     "explain": "По дороге (какой?) — Д. п.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "длинной"
   ]
  },
  {
@@ -857,6 +919,10 @@ const QUESTIONS=[
     "explain": "Красив, красива, красиво, красивы — без падежного изменения.",
     "hint": "Ваза красива; вазы красивы."
    }
+  ],
+  "targets": [
+   "красивой",
+   "красива"
   ]
  },
  {
@@ -897,6 +963,9 @@ const QUESTIONS=[
     "explain": "Во мн. ч. род не определяется.",
     "hint": "Для прилагательного во множественном числе род не определяем."
    }
+  ],
+  "targets": [
+   "дружны"
   ]
  },
  {
@@ -916,6 +985,9 @@ const QUESTIONS=[
     "explain": "Ясно — краткое прилагательное, не склоняется.",
     "hint": "Не переноси падеж существительного на краткую форму."
    }
+  ],
+  "targets": [
+   "ясно"
   ]
  },
  {
@@ -954,6 +1026,9 @@ const QUESTIONS=[
     "explain": "Коричневый называет цвет; отсутствие краткой формы не отменяет разряд.",
     "hint": "Отличай разряд от возможности образовать форму."
    }
+  ],
+  "targets": [
+   "Коричневый"
   ]
  },
  {
@@ -981,6 +1056,9 @@ const QUESTIONS=[
     "explain": "Мост — м. р.",
     "hint": "Для прилагательного во множественном числе род не определяем."
    }
+  ],
+  "targets": [
+   "красивый"
   ]
  },
  {
@@ -1008,6 +1086,9 @@ const QUESTIONS=[
     "explain": "Река — ж. р.",
     "hint": "Для прилагательного во множественном числе род не определяем."
    }
+  ],
+  "targets": [
+   "широкая"
   ]
  },
  {
@@ -1035,6 +1116,9 @@ const QUESTIONS=[
     "explain": "Утро — ср. р.",
     "hint": "Для прилагательного во множественном числе род не определяем."
    }
+  ],
+  "targets": [
+   "свежее"
   ]
  },
  {
@@ -1060,6 +1144,9 @@ const QUESTIONS=[
     "explain": "Задачи — мн. ч.",
     "hint": "Один предмет или несколько?"
    }
+  ],
+  "targets": [
+   "трудные"
   ]
  },
  {
@@ -1075,6 +1162,9 @@ const QUESTIONS=[
     "hint": "Произнеси слово: он каков?",
     "accept": []
    }
+  ],
+  "targets": [
+   "умный"
   ]
  },
  {
@@ -1090,6 +1180,9 @@ const QUESTIONS=[
     "hint": "Рюкзак каков?",
     "accept": []
    }
+  ],
+  "targets": [
+   "лёгкий"
   ]
  },
  {
@@ -1106,7 +1199,7 @@ const QUESTIONS=[
     "accept": []
    },
    {
-    "label": "Окончание",
+    "label": "Окончание образованной краткой формы",
     "answer": "-ы",
     "options": [
      "-а",
@@ -1117,6 +1210,9 @@ const QUESTIONS=[
     "explain": "Весел-ы — окончание -ы.",
     "hint": "Посмотри на последний звук/букву."
    }
+  ],
+  "targets": [
+   "весёлые"
   ]
  },
  {
@@ -1133,7 +1229,7 @@ const QUESTIONS=[
     "accept": []
    },
    {
-    "label": "Какая форма?",
+    "label": "Какая форма у слова «тиха»?",
     "answer": "Краткая",
     "options": [
      "Полная",
@@ -1142,6 +1238,9 @@ const QUESTIONS=[
     "explain": "Тиха — краткая форма.",
     "hint": "Полная отвечает на «какой?», краткая — на «каков?»."
    }
+  ],
+  "targets": [
+   "тиха"
   ]
  },
  {
@@ -1170,6 +1269,9 @@ const QUESTIONS=[
     "explain": "Тихий поясняет слово вечер.",
     "hint": "Оно поясняет существительное или сообщает, каков предмет?"
    }
+  ],
+  "targets": [
+   "Тихий"
   ]
  },
  {
@@ -1198,6 +1300,9 @@ const QUESTIONS=[
     "explain": "Сообщается, каков вечер.",
     "hint": "Оно поясняет существительное или сообщает, каков предмет?"
    }
+  ],
+  "targets": [
+   "тих"
   ]
  },
  {
@@ -1226,6 +1331,9 @@ const QUESTIONS=[
     "explain": "Вечер — подлежащее, тихий — именная часть сказуемого.",
     "hint": "Оно поясняет существительное или сообщает, каков предмет?"
    }
+  ],
+  "targets": [
+   "тихий"
   ]
  },
  {
@@ -1246,7 +1354,7 @@ const QUESTIONS=[
     "hint": "Под солнцем каким?"
    },
    {
-    "label": "Какая форма?",
+    "label": "Какая форма у найденного прилагательного?",
     "answer": "Полная",
     "options": [
      "Полная",
@@ -1274,6 +1382,9 @@ const QUESTIONS=[
     "explain": "Озеро каково? Спокойно, ср. р.",
     "hint": "Признак предмета, а не действия."
    }
+  ],
+  "targets": [
+   "спокойно"
   ]
  },
  {
@@ -1293,6 +1404,9 @@ const QUESTIONS=[
     "explain": "Слушал как? Спокойно — признак действия.",
     "hint": "От какого слова задашь вопрос?"
    }
+  ],
+  "targets": [
+   "спокойно"
   ]
  },
  {
@@ -1321,6 +1435,9 @@ const QUESTIONS=[
     "explain": "Круты — краткое прилагательное во мн. ч.",
     "hint": "Полная отвечает на «какой?», краткая — на «каков?»."
    }
+  ],
+  "targets": [
+   "круты"
   ]
  },
  {
@@ -1340,6 +1457,10 @@ const QUESTIONS=[
     "explain": "Форма в обоих случаях полная, но синтаксическая роль разная.",
     "hint": "Что именно сообщает каждое предложение?"
    }
+  ],
+  "targets": [
+   "высокий",
+   "Высокий"
   ]
  },
  {
@@ -1359,7 +1480,7 @@ const QUESTIONS=[
     "hint": "Есть ли указание на сопоставление?"
    },
    {
-    "label": "Степень и способ образования",
+    "label": "Степень и способ образования слова «смелее»",
     "answer": "Простая сравнительная",
     "options": [
      "Положительная",
@@ -1371,6 +1492,10 @@ const QUESTIONS=[
     "explain": "Смелее — в одном слове сравниваем признак.",
     "hint": "Признак назван, сопоставлен или выделен среди всех? Одно слово или несколько?"
    }
+  ],
+  "targets": [
+   "смел",
+   "смелее"
   ]
  },
  {
@@ -1388,6 +1513,9 @@ const QUESTIONS=[
      "удобней"
     ]
    }
+  ],
+  "targets": [
+   "Удобный"
   ]
  },
  {
@@ -1403,6 +1531,9 @@ const QUESTIONS=[
     "hint": "Не «широкее».",
     "accept": []
    }
+  ],
+  "targets": [
+   "Широкий"
   ]
  },
  {
@@ -1418,6 +1549,9 @@ const QUESTIONS=[
     "hint": "Вспомни особую форму.",
     "accept": []
    }
+  ],
+  "targets": [
+   "Хороший"
   ]
  },
  {
@@ -1433,6 +1567,9 @@ const QUESTIONS=[
     "hint": "Менее + исходное прилагательное.",
     "accept": []
    }
+  ],
+  "targets": [
+   "Удобная"
   ]
  },
  {
@@ -1461,6 +1598,9 @@ const QUESTIONS=[
     "explain": "Более + полная форма прилагательного.",
     "hint": "Признак назван, сопоставлен или выделен среди всех? Одно слово или несколько?"
    }
+  ],
+  "targets": [
+   "(более высокая)"
   ]
  },
  {
@@ -1504,6 +1644,9 @@ const QUESTIONS=[
     "explain": "Простая сравнительная степень не относится к полной или краткой форме.",
     "hint": "Слово «выше» не склоняется и не меняется по числам."
    }
+  ],
+  "targets": [
+   "выше"
   ]
  },
  {
@@ -1522,6 +1665,9 @@ const QUESTIONS=[
      "точней"
     ]
    }
+  ],
+  "targets": [
+   "более точнее"
   ]
  },
  {
@@ -1550,6 +1696,9 @@ const QUESTIONS=[
     "explain": "Сильнейший — одно слово с суффиксом -ейш-.",
     "hint": "Признак назван, сопоставлен или выделен среди всех? Одно слово или несколько?"
    }
+  ],
+  "targets": [
+   "Сильный"
   ]
  },
  {
@@ -1565,6 +1714,9 @@ const QUESTIONS=[
     "hint": "Основа меняется: высок- → высоч-, суффикс -айш-.",
     "accept": []
    }
+  ],
+  "targets": [
+   "Высокая"
   ]
  },
  {
@@ -1580,6 +1732,9 @@ const QUESTIONS=[
     "hint": "Оба слова в ж. р., ед. ч.",
     "accept": []
    }
+  ],
+  "targets": [
+   "Высокая"
   ]
  },
  {
@@ -1595,6 +1750,9 @@ const QUESTIONS=[
     "hint": "Простая сравнительная + всех.",
     "accept": []
    }
+  ],
+  "targets": [
+   "высокий"
   ]
  },
  {
@@ -1628,6 +1786,9 @@ const QUESTIONS=[
     "explain": "К наиболее удобному маршруту: наиболее не меняется.",
     "hint": "Попробуй поставить в Д. п."
    }
+  ],
+  "targets": [
+   "Наиболее удобный"
   ]
  },
  {
@@ -1657,6 +1818,9 @@ const QUESTIONS=[
     "explain": "К башне — Д. п.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "(самая высокая)"
   ]
  },
  {
@@ -1674,6 +1838,9 @@ const QUESTIONS=[
      "высочайшая"
     ]
    }
+  ],
+  "targets": [
+   "самая высочайшая"
   ]
  },
  {
@@ -1709,7 +1876,7 @@ const QUESTIONS=[
     "accept": []
    },
    {
-    "label": "Какой разряд?",
+    "label": "Какой разряд у слова «новый»?",
     "answer": "Качественное",
     "options": [
      "Качественное",
@@ -1720,7 +1887,7 @@ const QUESTIONS=[
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    },
    {
-    "label": "Какой падеж?",
+    "label": "В каком падеже будет слово «новый» в предложении?",
     "answer": "Родительный",
     "options": [
      "Именительный",
@@ -1733,12 +1900,15 @@ const QUESTIONS=[
     "explain": "У чего? У дома.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "(новый)"
   ]
  },
  {
   "id": "mixed-2",
   "block": "mixed",
-  "title": "Разбери прилагательное",
+  "title": "Разбери выделенные прилагательные",
   "phrase": "Бабушкина кошка была ласкова.",
   "fields": [
    {
@@ -1763,7 +1933,7 @@ const QUESTIONS=[
     "hint": "Какова?"
    },
    {
-    "label": "Роль прилагательного",
+    "label": "Какова роль слова «ласкова»?",
     "answer": "Часть сказуемого",
     "options": [
      "Определение",
@@ -1772,12 +1942,16 @@ const QUESTIONS=[
     "explain": "Была ласкова — составное именное сказуемое.",
     "hint": "Оно поясняет существительное или сообщает, каков предмет?"
    }
+  ],
+  "targets": [
+   "Бабушкина",
+   "ласкова"
   ]
  },
  {
   "id": "mixed-3",
   "block": "mixed",
-  "title": "Разбери существительное и прилагательное",
+  "title": "Разбери выделенные существительное и прилагательное",
   "phrase": "На синем озере показалась лодка.",
   "fields": [
    {
@@ -1803,7 +1977,7 @@ const QUESTIONS=[
     "hint": "Восстанови начальную форму."
    },
    {
-    "label": "Какой разряд?",
+    "label": "Разряд слова «синем»",
     "answer": "Качественное",
     "options": [
      "Качественное",
@@ -1813,6 +1987,10 @@ const QUESTIONS=[
     "explain": "Синий — цвет.",
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    }
+  ],
+  "targets": [
+   "синем",
+   "озере"
   ]
  },
  {
@@ -1872,6 +2050,9 @@ const QUESTIONS=[
      "более широкая"
     ]
    }
+  ],
+  "targets": [
+   "более ширше"
   ]
  },
  {
@@ -1900,6 +2081,9 @@ const QUESTIONS=[
     "explain": "Наиболее опытным — составная превосходная.",
     "hint": "Признак назван, сопоставлен или выделен среди всех? Одно слово или несколько?"
    }
+  ],
+  "targets": [
+   "(наиболее опытный)"
   ]
  },
  {
@@ -1924,6 +2108,9 @@ const QUESTIONS=[
     "hint": "Следи за женским родом.",
     "accept": []
    }
+  ],
+  "targets": [
+   "Ласковая"
   ]
  },
  {
@@ -1964,13 +2151,16 @@ const QUESTIONS=[
     "explain": "Краткая форма во мн. ч. не имеет рода и падежа.",
     "hint": "Краткая форма множественного числа."
    }
+  ],
+  "targets": [
+   "внимательны"
   ]
  }
 ];
 const FINAL=[
  {
   "id": "final-1",
-  "title": "Разбери существительное",
+  "title": "Разбери слово «площади»",
   "phrase": "Мы подошли к площади.",
   "fields": [
    {
@@ -2005,6 +2195,9 @@ const FINAL=[
     "explain": "Подошли к чему? К площади.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "площади"
   ]
  },
  {
@@ -2046,6 +2239,9 @@ const FINAL=[
     "explain": "Читали о ком? О лисе.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "лисе"
   ]
  },
  {
@@ -2075,6 +2271,10 @@ const FINAL=[
     "explain": "Золотые руки — умелые, переносное значение.",
     "hint": ""
    }
+  ],
+  "targets": [
+   "Золотое",
+   "Золотые"
   ]
  },
  {
@@ -2090,7 +2290,7 @@ const FINAL=[
     "accept": []
    },
    {
-    "label": "Какой разряд?",
+    "label": "Какой разряд у слова «дедушкин»?",
     "answer": "Притяжательное",
     "options": [
      "Качественное",
@@ -2101,7 +2301,7 @@ const FINAL=[
     "hint": "Определи смысл: само свойство, связь или принадлежность."
    },
    {
-    "label": "Какой падеж?",
+    "label": "Падеж прилагательного в предложении",
     "answer": "Творительный",
     "options": [
      "Именительный",
@@ -2114,6 +2314,9 @@ const FINAL=[
     "explain": "Любовались чем? Садом.",
     "hint": "Задай вопрос от слова, от которого зависит существительное или прилагательное."
    }
+  ],
+  "targets": [
+   "(дедушкин)"
   ]
  },
  {
@@ -2151,6 +2354,9 @@ const FINAL=[
     "explain": "Краткая форма не склоняется.",
     "hint": ""
    }
+  ],
+  "targets": [
+   "сложная"
   ]
  },
  {
@@ -2165,6 +2371,9 @@ const FINAL=[
     "hint": "",
     "accept": []
    }
+  ],
+  "targets": [
+   "сильный"
   ]
  },
  {
@@ -2192,6 +2401,9 @@ const FINAL=[
     "explain": "Был труден — сказуемое.",
     "hint": "Оно поясняет существительное или сообщает, каков предмет?"
    }
+  ],
+  "targets": [
+   "труден"
   ]
  },
  {
@@ -2219,6 +2431,9 @@ const FINAL=[
     "explain": "Трудный — именная часть сказуемого.",
     "hint": "Оно поясняет существительное или сообщает, каков предмет?"
    }
+  ],
+  "targets": [
+   "трудный"
   ]
  },
  {
@@ -2233,6 +2448,9 @@ const FINAL=[
     "hint": "",
     "accept": []
    }
+  ],
+  "targets": [
+   "Плохой"
   ]
  },
  {
@@ -2260,6 +2478,9 @@ const FINAL=[
     "explain": "Более + исходная форма.",
     "hint": "Признак назван, сопоставлен или выделен среди всех? Одно слово или несколько?"
    }
+  ],
+  "targets": [
+   "(более широкая)"
   ]
  },
  {
@@ -2281,6 +2502,9 @@ const FINAL=[
     "hint": "",
     "accept": []
    }
+  ],
+  "targets": [
+   "Умный"
   ]
  },
  {
@@ -2308,6 +2532,9 @@ const FINAL=[
     "explain": "Используем один способ образования.",
     "hint": ""
    }
+  ],
+  "targets": [
+   "самый сильнейший"
   ]
  }
 ];
@@ -2315,6 +2542,24 @@ const FINAL=[
 const KEY='russian-adjective-forms-progress-v1',THEME='adjective-forms-theme-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function phraseHTML(q,multiline=true){
+ const text=multiline?q.phrase.replace(/ · /g,'\n'):q.phrase;
+ const targets=(q.targets||[]).slice().sort((a,b)=>b.length-a.length);
+ if(!targets.length)return esc(text);
+ const ranges=[];
+ for(const target of targets){
+  let i=0;
+  while((i=text.indexOf(target,i))!==-1){
+   const e=i+target.length;
+   const letter=c=>c?/[\p{L}\p{N}_]/u.test(c):false;
+   if(!letter(text[i-1])&&!letter(text[e])&&!ranges.some(([a,b])=>i<b&&e>a))ranges.push([i,e]);
+   i=e;
+  }
+ }
+ ranges.sort((a,b)=>a[0]-b[0]);let cursor=0,html='';
+ for(const [start,end] of ranges){html+=esc(text.slice(cursor,start))+'<mark class="target-word">'+esc(text.slice(start,end))+'</mark>';cursor=end}
+ return html+esc(text.slice(cursor));
+}
 const norm=s=>String(s??'').normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'').trim().replace(/[.!?,;:]+$/g,'').replace(/^[-–—]+|[-–—]+$/g,'').replace(/\s+/g,' ').trim();
 const valid=(f,value)=>[f.answer,...(f.accept||[])].some(a=>norm(a)===norm(value));
 const fresh=()=>({version:1,practice:{},review:{},last:null,final:{drafts:{},submitted:false},name:''});
@@ -2336,21 +2581,21 @@ function home(){const s=stats(),last=QUESTIONS.find(q=>q.id===state.last&&!compl
 function blockIntro(){const b=BLOCKS.find(b=>b.id===route.block),s=stats(pool(b.id)),first=pool(b.id).find(q=>!completed(q));return `<section class="panel">${head('Блок '+(BLOCKS.indexOf(b)+1)+' из 8 · '+b.tag,b.title)}<p class="panel-intro">${b.desc}</p><div class="rule-stack">${b.rule.map(([t,p])=>`<div class="rule"><h3>${t}</h3><p>${p}</p></div>`).join('')}</div><p class="meta">${s.tasks===8?'Блок пройден. Можно вернуться к любому заданию.':'8 заданий · завершено '+s.tasks+'/8'}</p><div class="actions">${button(first?'К заданиям':'Посмотреть задания','task/'+(first||pool(b.id)[0]).id,'primary')}${button('Все блоки','home')}</div>${tiles(pool(b.id))}</section>`}
 function tiles(qs,review=false,final=false){return `<details><summary>Задания ${final?'самопроверки':review?'для закрепления':'блока'}</summary><div class="tiles">${qs.map((q,i)=>{const rs=final?null:records(q,review),done=final?finalFilled(q):completed(q,review),cl=final?(done?'good':''):done?(rs.some(r=>r.status==='reveal')?'bad':rs.every(r=>r.status==='solo')?'good':'warn'):'';return `<button type="button" class="tile ${cl} ${(route.q?.id===q.id||route.type==='final-task'&&FINAL[route.index]?.id===q.id)?'current':''}" aria-label="Задание ${i+1}${done?', завершено':''}" data-go="${final?'final-task/'+i:(review?'review-task/':'task/')+q.id}">${i+1}${done?' ✓':''}</button>`}).join('')}</div><p class="meta" style="margin:14px 0 0">${final?'До сдачи можно менять ответы.':'Зелёный — самостоятельно; жёлтый — с помощью или исправлением; красный — с открытым разбором.'}</p></details>`}
 function fieldHTML(q,f,i,review=false,final=false){const r=final?{value:state.final.drafts[q.id]?.[i]||''}:records(q,review)[i],locked=Boolean(r.status),last=r.tries?.at(-1),showHint=!locked&&(r.hinted||last&&!last.ok),cl=locked?r.status:'',smallOpts=f.options?.every(o=>o.length<9);return `<fieldset class="field ${cl}" id="field-${i}"><legend>${esc(f.label)}</legend>${f.options?`<div class="choices ${smallOpts?'short-choices':''}" role="group" aria-label="${esc(f.label)}">${f.options.map(o=>`<button type="button" class="choice ${r.value===o?'selected':''}" data-choose="${i}" data-value="${esc(o)}" aria-pressed="${r.value===o}" ${locked?'disabled':''}><span class="choice-mark" aria-hidden="true"></span><span>${esc(o)}</span></button>`).join('')}</div>`:`<input aria-label="${esc(f.label)}" data-entry="${i}" value="${esc(r.value)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" ${locked?'disabled':''}><p class="input-note">Можно без ударения. Е и ё принимаются.</p>`}${!final&&!locked?`<button type="button" class="hint-btn" data-hint="${i}" ${showHint?'aria-expanded="true"':'aria-expanded="false"'}>${showHint?'Подсказка открыта':'Нужна подсказка'}</button>`:''}${showHint?`<div class="hint"><b>Подумай:</b> ${esc(f.hint)}</div>`:''}${!final&&!locked&&last&&!last.ok?`<p class="error-line">Пока неверно. Измени ответ и проверь ещё раз.</p>`:''}${locked?`<div class="field-result"><b>${statusText[r.status]}</b>${r.status==='reveal'?`Правильный ответ: <strong>${esc(f.answer)}</strong><br>`:''}${esc(f.explain)}</div>`:''}</fieldset>`}
-function task(){const q=route.q,review=route.type==='review-task',qs=review?weakPool():pool(q.block),b=BLOCKS.find(b=>b.id===q.block),idx=qs.indexOf(q),s=stats(qs,review),done=completed(q,review);return `<section class="panel"><div class="task-meta"><span>${review?'Закрепление · '+b.short:'Блок '+(BLOCKS.indexOf(b)+1)+' · '+b.short}</span><button type="button" class="btn" data-help>Памятка</button></div><div class="task-progress">${prog(s.done,s.total)}<p class="meta">Задание ${idx+1} из ${qs.length}</p></div><h1 id="page-title" tabindex="-1" class="task-title">${esc(q.title)}</h1><div class="phrase">${esc(q.phrase.replace(/ · /g,'\n'))}</div>${review?'<p class="meta">Повторная попытка. Первый результат тренировки сохраняется.</p>':''}<form id="answer-form" novalidate><div class="fields">${q.fields.map((f,i)=>fieldHTML(q,f,i,review)).join('')}</div><p id="form-error" class="error-line" role="alert">${esc(renderError)}</p>${done?`<div class="task-note"><b>${records(q,review).every(r=>r.status==='solo')?'Готово, всё получилось самостоятельно.':'Задание завершено.'}</b><p>${records(q,review).some(r=>r.status==='reveal')?'Прочитай объяснения. Такие задания можно закрепить в разделе «Мой результат».':'Переходи дальше, когда будешь готов.'}</p></div>`:''}<div class="dock"><button type="button" class="btn back-btn" data-go="${idx>0?(review?'review-task/':'task/')+qs[idx-1].id:'block/'+b.id}">Назад</button>${done?`<button type="button" class="btn primary" data-next>${idx===qs.length-1?'К итогу':'Дальше'}</button>`:`<button type="submit" class="btn primary">Проверить</button>`}</div></form><div class="task-bottom"><button type="button" class="link-btn" data-go="${review?'review':'block/'+b.id}">${review?'Все задания для закрепления':'К памятке блока'}</button><button type="button" class="link-btn" data-go="report">Мой результат</button></div>${tiles(qs,review)}</section>`}
+function task(){const q=route.q,review=route.type==='review-task',qs=review?weakPool():pool(q.block),b=BLOCKS.find(b=>b.id===q.block),idx=qs.indexOf(q),s=stats(qs,review),done=completed(q,review);return `<section class="panel"><div class="task-meta"><span>${review?'Закрепление · '+b.short:'Блок '+(BLOCKS.indexOf(b)+1)+' · '+b.short}</span><button type="button" class="btn" data-help>Памятка</button></div><div class="task-progress">${prog(s.done,s.total)}<p class="meta">Задание ${idx+1} из ${qs.length}</p></div><h1 id="page-title" tabindex="-1" class="task-title">${esc(q.title)}</h1><div class="phrase">${phraseHTML(q)}</div>${review?'<p class="meta">Повторная попытка. Первый результат тренировки сохраняется.</p>':''}<form id="answer-form" novalidate><div class="fields">${q.fields.map((f,i)=>fieldHTML(q,f,i,review)).join('')}</div><p id="form-error" class="error-line" role="alert">${esc(renderError)}</p>${done?`<div class="task-note"><b>${records(q,review).every(r=>r.status==='solo')?'Готово, всё получилось самостоятельно.':'Задание завершено.'}</b><p>${records(q,review).some(r=>r.status==='reveal')?'Прочитай объяснения. Такие задания можно закрепить в разделе «Мой результат».':'Переходи дальше, когда будешь готов.'}</p></div>`:''}<div class="dock"><button type="button" class="btn back-btn" data-go="${idx>0?(review?'review-task/':'task/')+qs[idx-1].id:'block/'+b.id}">Назад</button>${done?`<button type="button" class="btn primary" data-next>${idx===qs.length-1?'К итогу':'Дальше'}</button>`:`<button type="submit" class="btn primary">Проверить</button>`}</div></form><div class="task-bottom"><button type="button" class="link-btn" data-go="${review?'review':'block/'+b.id}">${review?'Все задания для закрепления':'К памятке блока'}</button><button type="button" class="link-btn" data-go="report">Мой результат</button></div>${tiles(qs,review)}</section>`}
 function check(){const q=route.q,review=route.type==='review-task',rs=records(q,review),missing=rs.findIndex(r=>!r.status&&!String(r.value).trim());if(missing>=0){$('form-error').textContent='Ответь на все вопросы этого задания.';$('field-'+missing).classList.add('invalid');focusField(missing);announce('Ответь на все вопросы этого задания.');return}for(let i=0;i<q.fields.length;i++){const r=rs[i];if(r.status)continue;const ok=valid(q.fields[i],r.value);r.tries.push({value:r.value,ok});if(ok)r.status=r.tries.length>1?'fixed':r.hinted?'assist':'solo';else if(r.tries.length>=2)r.status='reveal'}save();render(false);const first=rs.findIndex(r=>!r.status);if(first>=0){announce('Есть ошибка. Открыта подсказка. Осталась одна попытка.');focusField(first)}else{announce('Задание завершено. Доступен переход дальше.');document.querySelector('[data-next]')?.focus({preventScroll:true})}}
 function focusField(i){const el=$('field-'+i);el?.scrollIntoView({block:'nearest',behavior:'auto'});el?.querySelector('input:not(:disabled),button:not(:disabled)')?.focus({preventScroll:true})}
 function nextTask(){const review=route.type==='review-task',qs=review?weakPool():pool(route.q.block),i=qs.indexOf(route.q);if(i<qs.length-1)go((review?'review-task/':'task/')+qs[i+1].id);else go(review?'review-done':'done/'+route.q.block)}
 function blockDone(){const b=BLOCKS.find(b=>b.id===route.block),qs=pool(b.id),s=stats(qs),i=BLOCKS.indexOf(b),unfinished=qs.find(q=>!completed(q));return `<section class="panel"><div class="complete-symbol" aria-hidden="true">${unfinished?'…':'✓'}</div>${head('Блок '+(i+1)+' · '+b.short,unfinished?'Продолжим блок?':'Блок пройден')}<p class="panel-intro">${unfinished?'Некоторые задания ещё не завершены. К ним можно вернуться.':'Ты завершил все 8 заданий. В результате отдельно отмечены самостоятельные ответы, подсказки и исправления.'}</p>${statCards(s)}<div class="actions">${unfinished?button('К незавершённым','task/'+unfinished.id,'primary'):i<7?button('Следующий блок','block/'+BLOCKS[i+1].id,'primary'):button('К самопроверке','final','primary')}${button('Мой результат','report')}${button('Все блоки','home')}</div></section>`}
 function statCards(s){return `<div class="stats"><div class="stat good"><b>${s.solo}</b><span>С первой попытки без помощи</span></div><div class="stat warn"><b>${s.assist}</b><span>С подсказкой</span></div><div class="stat warn"><b>${s.fixed}</b><span>Со второй попытки</span></div><div class="stat bad"><b>${s.reveal}</b><span>С открытым разбором</span></div></div>`}
-function reviewHome(){const qs=weakPool(),s=stats(qs,true),next=qs.find(q=>!completed(q,true));return `<section class="panel">${head('Работа над ошибками','Закрепляем трудное')}<p class="panel-intro">Здесь задания, в которых были подсказки, исправления или открытый разбор. Повтори их ещё раз. Первый результат тренировки сохранится.</p>${qs.length?`${prog(s.done,s.total)}<p class="meta">Повторно завершено ${s.tasks} из ${qs.length} заданий.</p><div class="actions">${next?button('Начать закрепление','review-task/'+next.id,'primary'):'<button type="button" class="btn primary" data-repeat-review>Повторить ещё раз</button>'}${button('Мой результат','report')}</div>${qs.map(q=>`<div class="result-row"><div><h3>${esc(q.phrase)}</h3><p>${BLOCKS.find(b=>b.id===q.block).short}${completed(q,true)?' · повторено':''}</p></div>${button('Открыть','review-task/'+q.id)}</div>`).join('')}`:`<div class="rule"><p>${stats().done?'Пока нет заданий для закрепления. Продолжай тренировку.':'Сначала выполни несколько заданий тренировки.'}</p></div>${button('К тренировке','home','primary')}`}</section>`}
+function reviewHome(){const qs=weakPool(),s=stats(qs,true),next=qs.find(q=>!completed(q,true));return `<section class="panel">${head('Работа над ошибками','Закрепляем трудное')}<p class="panel-intro">Здесь задания, в которых были подсказки, исправления или открытый разбор. Повтори их ещё раз. Первый результат тренировки сохранится.</p>${qs.length?`${prog(s.done,s.total)}<p class="meta">Повторно завершено ${s.tasks} из ${qs.length} заданий.</p><div class="actions">${next?button('Начать закрепление','review-task/'+next.id,'primary'):'<button type="button" class="btn primary" data-repeat-review>Повторить ещё раз</button>'}${button('Мой результат','report')}</div>${qs.map(q=>`<div class="result-row"><div><h3>${phraseHTML(q,false)}</h3><p>${BLOCKS.find(b=>b.id===q.block).short}${completed(q,true)?' · повторено':''}</p></div>${button('Открыть','review-task/'+q.id)}</div>`).join('')}`:`<div class="rule"><p>${stats().done?'Пока нет заданий для закрепления. Продолжай тренировку.':'Сначала выполни несколько заданий тренировки.'}</p></div>${button('К тренировке','home','primary')}`}</section>`}
 function reviewDone(){const qs=weakPool(),s=stats(qs,true),next=qs.find(q=>!completed(q,true));return `<section class="panel"><div class="complete-symbol" aria-hidden="true">✓</div>${head('Повторная попытка',next?'Продолжим закрепление?':'Закрепление завершено')}${statCards(s)}<p class="panel-intro">Это результат повторных ответов. В общем отчёте он указан отдельно от первой тренировки.</p><div class="actions">${next?button('К незавершённым','review-task/'+next.id,'primary'):''}${button('Мой результат','report',next?'':'primary')}${button('К самопроверке','final')}${button('Все блоки','home')}</div></section>`}
 const finalFilled=q=>q.fields.every((f,i)=>String(state.final.drafts[q.id]?.[i]||'').trim());
 function finalCounts(){let filled=0,total=0;for(const q of FINAL)q.fields.forEach((f,i)=>{total++;if(String(state.final.drafts[q.id]?.[i]||'').trim())filled++});return {filled,total}}
 function finalHome(){if(state.final.submitted)return finalResult();const s=finalCounts(),next=FINAL.findIndex(q=>!finalFilled(q));return `<section class="panel">${head('Итоговая самопроверка','Что ты уже умеешь?')}<p class="panel-intro">12 заданий: морфологические признаки существительных, разряды, полные и краткие формы, согласование и степени сравнения.</p><div class="rule"><h3>Проверь себя без опоры</h3><p>Здесь нет подсказок и проверки отдельных ответов. До сдачи можно возвращаться и менять ответы. После сдачи откроется весь разбор.</p><p>Один вопрос внутри задания — один ответ. Школьная отметка автоматически не ставится.</p></div>${prog(s.filled,s.total,'Заполненные ответы')}<p class="meta">Заполнено ${s.filled} из ${s.total} ответов.</p><div class="actions">${button(s.filled?'Продолжить самопроверку':'Начать самопроверку','final-task/'+Math.max(0,next),'primary')}${s.filled===s.total?'<button type="button" class="btn" data-submit-final>Сдать работу</button>':''}${button('Все блоки','home')}</div>${tiles(FINAL,false,true)}</section>`}
-function finalTask(){if(state.final.submitted)return finalResult();const q=FINAL[route.index],s=finalCounts();return `<section class="panel"><div class="task-meta"><span>Самопроверка · без подсказок</span><span>${route.index+1} / ${FINAL.length}</span></div>${prog(s.filled,s.total,'Заполненные ответы')}<p class="meta" id="final-progress">Заполнено ${s.filled} из ${s.total} ответов</p><h1 class="task-title" id="page-title" tabindex="-1">${q.title}</h1><div class="phrase">${esc(q.phrase.replace(/ · /g,'\n'))}</div><div class="fields">${q.fields.map((f,i)=>fieldHTML(q,f,i,false,true)).join('')}</div><div class="dock">${button('Назад',route.index?'final-task/'+(route.index-1):'final','back-btn')}<button type="button" class="btn primary" ${route.index===FINAL.length-1?'data-submit-final':'data-go="final-task/'+(route.index+1)+'"'}>${route.index===FINAL.length-1?'Сдать работу':'Дальше'}</button></div><div class="task-bottom">${button('К заданиям самопроверки','final')}</div>${tiles(FINAL,false,true)}</section>`}
+function finalTask(){if(state.final.submitted)return finalResult();const q=FINAL[route.index],s=finalCounts();return `<section class="panel"><div class="task-meta"><span>Самопроверка · без подсказок</span><span>${route.index+1} / ${FINAL.length}</span></div>${prog(s.filled,s.total,'Заполненные ответы')}<p class="meta" id="final-progress">Заполнено ${s.filled} из ${s.total} ответов</p><h1 class="task-title" id="page-title" tabindex="-1">${q.title}</h1><div class="phrase">${phraseHTML(q)}</div><div class="fields">${q.fields.map((f,i)=>fieldHTML(q,f,i,false,true)).join('')}</div><div class="dock">${button('Назад',route.index?'final-task/'+(route.index-1):'final','back-btn')}<button type="button" class="btn primary" ${route.index===FINAL.length-1?'data-submit-final':'data-go="final-task/'+(route.index+1)+'"'}>${route.index===FINAL.length-1?'Сдать работу':'Дальше'}</button></div><div class="task-bottom">${button('К заданиям самопроверки','final')}</div>${tiles(FINAL,false,true)}</section>`}
 function submitFinal(){const s=finalCounts();if(s.filled<s.total){const first=FINAL.findIndex(q=>!finalFilled(q));modal('Остались пустые ответы',`<p>Заполнено ${s.filled} из ${s.total} ответов. Заверши работу перед сдачей.</p><div class="actions">${button('К первому пропущенному','final-task/'+first,'primary')}<button type="button" class="btn" data-close>Продолжить здесь</button></div>`);return}modal('Сдать самопроверку?',`<p>Все ответы заполнены (${s.total}). После сдачи откроется результат и объяснения. Изменить ответы можно будет при новом прохождении.</p><div class="actions"><button type="button" class="btn primary" data-confirm-final>Сдать и открыть разбор</button><button type="button" class="btn" data-close>Проверить ещё раз</button></div>`)}
 function finishFinal(){if(state.final.submitted)return;state.final.result={};state.final.score=0;for(const q of FINAL){state.final.result[q.id]=q.fields.map((f,i)=>valid(f,state.final.drafts[q.id]?.[i]));state.final.score+=state.final.result[q.id].filter(Boolean).length}state.final.total=finalCounts().total;state.final.submitted=true;state.final.date=new Date().toISOString();save();closeModal();go('final-result')}
-function finalResult(){const s=state.final;if(!s.submitted)return finalHome();return `<section class="panel">${head('Итоговая самопроверка','Твой результат')}<div class="stats"><div class="stat good"><b>${s.score}</b><span>Верных ответов</span></div><div class="stat ${s.score<s.total?'bad':''}"><b>${s.total-s.score}</b><span>Для повторения</span></div><div class="stat"><b>${s.total}</b><span>Всего ответов</span></div><div class="stat"><b>${Math.round(s.score/s.total*100)}%</b><span>Верно</span></div></div><p class="panel-intro">Каждый вопрос внутри задания считается отдельно. Ниже — твои ответы и объяснения.</p><div class="actions">${button('Общий результат','report','primary')}<button type="button" class="btn" data-share>Отправить результат</button><button type="button" class="btn" data-retry-final>Пройти заново</button></div><h2 style="margin-top:28px">Разбор самопроверки</h2>${FINAL.map((q,j)=>`<details ${s.result[q.id].every(Boolean)?'':'open'}><summary>Задание ${j+1} · ${s.result[q.id].filter(Boolean).length}/${q.fields.length}</summary><div class="review-item"><h3>${esc(q.phrase)}</h3>${q.fields.map((f,i)=>`<p><b>${esc(f.label)}</b><br><span class="${s.result[q.id][i]?'correct':'incorrect'}">${s.result[q.id][i]?'✓':'✕'} Твой ответ: ${esc(s.drafts[q.id]?.[i]||'не заполнено')}</span><br>Верно: <b>${esc(f.answer)}</b><br>${esc(f.explain)}</p>`).join('')}</div></details>`).join('')}</section>`}
+function finalResult(){const s=state.final;if(!s.submitted)return finalHome();return `<section class="panel">${head('Итоговая самопроверка','Твой результат')}<div class="stats"><div class="stat good"><b>${s.score}</b><span>Верных ответов</span></div><div class="stat ${s.score<s.total?'bad':''}"><b>${s.total-s.score}</b><span>Для повторения</span></div><div class="stat"><b>${s.total}</b><span>Всего ответов</span></div><div class="stat"><b>${Math.round(s.score/s.total*100)}%</b><span>Верно</span></div></div><p class="panel-intro">Каждый вопрос внутри задания считается отдельно. Ниже — твои ответы и объяснения.</p><div class="actions">${button('Общий результат','report','primary')}<button type="button" class="btn" data-share>Отправить результат</button><button type="button" class="btn" data-retry-final>Пройти заново</button></div><h2 style="margin-top:28px">Разбор самопроверки</h2>${FINAL.map((q,j)=>`<details ${s.result[q.id].every(Boolean)?'':'open'}><summary>Задание ${j+1} · ${s.result[q.id].filter(Boolean).length}/${q.fields.length}</summary><div class="review-item"><h3>${phraseHTML(q,false)}</h3>${q.fields.map((f,i)=>`<p><b>${esc(f.label)}</b><br><span class="${s.result[q.id][i]?'correct':'incorrect'}">${s.result[q.id][i]?'✓':'✕'} Твой ответ: ${esc(s.drafts[q.id]?.[i]||'не заполнено')}</span><br>Верно: <b>${esc(f.answer)}</b><br>${esc(f.explain)}</p>`).join('')}</div></details>`).join('')}</section>`}
 function reportText(){const s=stats(),lines=['ФОРМЫ ПРИЛАГАТЕЛЬНЫХ И СТЕПЕНИ СРАВНЕНИЯ',state.name?'Ученик: '+state.name:'',new Date().toLocaleDateString('ru-RU'),'','ТРЕНИРОВКА',`Завершено заданий: ${s.tasks}/${QUESTIONS.length}. Ответов: ${s.done}/${s.total}.`,`Самостоятельно с первой попытки: ${s.solo}.`,`С подсказкой: ${s.assist}. Со второй попытки: ${s.fixed}. С открытым разбором: ${s.reveal}.`,'','ПО БЛОКАМ'];for(const b of BLOCKS){const t=stats(pool(b.id));lines.push(`${b.short}: заданий ${t.tasks}/8; самостоятельно ${t.solo}/${t.total} ответов; с подсказкой ${t.assist}; исправлено ${t.fixed}; с разбором ${t.reveal}.`)}const qs=weakPool(),r=stats(qs,true);if(qs.length){lines.push('','ЗАКРЕПЛЕНИЕ',`Повторно завершено заданий ${r.tasks}/${qs.length}; самостоятельно ${r.solo}; с подсказкой ${r.assist}; исправлено ${r.fixed}; с разбором ${r.reveal}.`)}lines.push('','САМОПРОВЕРКА');if(state.final.submitted)lines.push(`${state.final.score}/${state.final.total} верно (${Math.round(state.final.score/state.final.total*100)}%).`);else lines.push('Ещё не сдана.');const weakBlocks=BLOCKS.filter(b=>pool(b.id).some(q=>records(q).some(r=>r.status&&r.status!=='solo')));lines.push('','ДЛЯ ПОВТОРЕНИЯ',weakBlocks.length?weakBlocks.map(b=>b.short).join('; '):s.done===s.total?'Все ответы тренировки выполнены самостоятельно.':'Продолжить маршрут.');if(state.final.submitted){const err=FINAL.filter(q=>state.final.result[q.id].some(ok=>!ok));if(err.length){lines.push('','ОШИБКИ САМОПРОВЕРКИ');for(const q of err){lines.push(q.phrase);q.fields.forEach((f,i)=>{if(!state.final.result[q.id][i])lines.push(`${f.label}: ${state.final.drafts[q.id]?.[i]||'не заполнено'}. Верно: ${f.answer}. ${f.explain}`)})}}}return lines.filter(x=>x!==undefined).join('\n')}
 function report(){const s=stats(),qs=weakPool(),r=stats(qs,true);return `<section class="panel">${head('Отчёт об обучении','Мой результат')}<p class="panel-intro">${s.done?'Здесь ответы тренировки. Результат самопроверки указан отдельно.':'Выполни задания — здесь появятся твои результаты.'}</p>${prog(s.done,s.total)}<p class="meta">${s.tasks}/${QUESTIONS.length} заданий · ${s.done}/${s.total} ответов</p>${statCards(s)}<div class="actions mobile-stack">${qs.length?button('Закрепить трудное · '+qs.length,'review','primary'):button('Продолжить тренировку','home','primary')}${button(state.final.submitted?'Разбор самопроверки':'К самопроверке','final')}</div>${qs.length?`<div class="rule"><b>Повторная попытка</b><p>Завершено ${r.tasks} из ${qs.length} заданий для закрепления. Самостоятельно с первой попытки: ${r.solo} ответов. Первый результат тренировки не меняется.</p></div>`:''}<h2 style="margin-top:28px">По блокам</h2>${BLOCKS.map(b=>{const t=stats(pool(b.id));return `<div class="result-row"><div><h3>${b.short}</h3><p>Завершено ${t.tasks}/8 заданий · самостоятельно ${t.solo}/${t.total} ответов</p></div>${button('Открыть','block/'+b.id)}</div>`}).join('')}<div class="rule"><h3>Самопроверка</h3><p>${state.final.submitted?`Верно ${state.final.score} из ${state.final.total} ответов (${Math.round(100*state.final.score/state.final.total)}%).`:'Ещё не сдана. Можно пройти после тренировки.'}</p></div></section><section class="panel"><h2>Поделись результатом</h2><p class="panel-intro">Отправь отчёт учителю или скопируй его в сообщение. Имя можно оставить пустым.</p><label for="student-name"><b>Как тебя зовут? <span class="muted">Необязательно</span></b></label><input id="student-name" style="display:block;width:100%;min-height:52px;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px;background:var(--paper)" value="${esc(state.name)}" maxlength="80" autocomplete="given-name"><div class="actions"><button type="button" class="btn primary" data-share>Отправить результат</button><button type="button" class="btn" data-copy>Скопировать</button><button type="button" class="btn" data-report-download>Скачать TXT</button></div><details><summary>Текст отчёта</summary><textarea id="report-text" class="result-text" readonly aria-label="Текст отчёта">${esc(reportText())}</textarea></details><p class="offline-hint">Имя и ответы хранятся в этом браузере. Отчёт отправляется только по нажатию кнопки.</p></section>`}
 function go(path){closeModal();if(location.hash.slice(1)===path)readRoute();else location.hash=path}
