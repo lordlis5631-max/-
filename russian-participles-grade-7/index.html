@@ -169,12 +169,11 @@ dialog::backdrop { background: #141d3b88; }
 .dialog-head h2 { min-width: 0; font-size: 1.3rem; line-height: 1.25; overflow-wrap: anywhere; }
 .dialog-head button { padding-inline: 6px; }
 dialog p { margin-top: 8px; }
-.report-fields { display: grid; grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 19vw, 6.25rem); gap: 8px; margin-block: 10px 12px; }
-.report-field { display: grid; gap: 4px; font-size: .9rem; font-weight: 680; }
+.report-field { display: grid; gap: 4px; margin-block: 12px; font-size: .9rem; font-weight: 680; }
 .report-input, .report-text { width: 100%; min-width: 0; border: 1px solid var(--interactive-line); border-radius: 10px; padding: 9px 10px; font-size: 1rem; color: var(--ink); background: var(--paper); }
 .report-input { min-height: 44px; font-weight: 500; }
 .report-text { display: block; min-height: 96px; max-height: 25dvh; resize: vertical; background: var(--surface-tint); }
-.report-note, .report-status { color: var(--muted); font-size: .86rem; }
+.report-status { color: var(--muted); font-size: .86rem; }
 .report-status:empty { display: none; }
 .skip { position: absolute; transform: translateY(-130%); }
 .skip:focus { position: fixed; top: 3px; left: 3px; transform: none; z-index: 4; color: var(--ink); background: var(--paper); padding: 8px; }
@@ -406,12 +405,15 @@ live.setAttribute('aria-live', 'polite');
 Object.assign(live.style, {position:'absolute', width:'1px', height:'1px', overflow:'hidden', clipPath:'inset(50%)'});
 document.body.append(live);
 
-const empty = () => ({answers:{}, cursors:{}, last:'', submitted:false, retry:null, student:{name:'',grade:''}});
+const empty = () => ({answers:{}, cursors:{}, last:'', submitted:false, retry:null, student:{name:''}});
 let state = empty();
 let storageError = false;
 try {
   const saved = JSON.parse(localStorage.getItem(key) || 'null');
-  if (saved?.answers && saved?.cursors) state = {...state, ...saved};
+  if (saved?.answers && saved?.cursors) {
+    const name = typeof saved.student?.name === 'string' ? saved.student.name : '';
+    state = {...state, ...saved, student:{name}};
+  }
 } catch { storageError = true; }
 
 function save() {
@@ -677,15 +679,13 @@ function checkAnswer() {
 
 function reportText() {
   const name = state.student.name.trim().replace(/\s+/g,' ');
-  const grade = state.student.grade.trim().replace(/\s+/g,' ');
   const done = completed(practiceItems);
   const errors = errorItems();
   const errorIds = new Set(errors.map(item => item.id));
   const triedMix = mix.questions.filter(item => state.answers[item.id]?.done).length;
   const lines = [
-    'Причастия · 7 класс',
+    'Причастия',
     ...(name ? ['Ученик: ' + name] : []),
-    ...(grade ? ['Класс: ' + grade] : []),
     new Date().toLocaleDateString('ru-RU'),
     '',
     `Тренировка: выполнено ${done} из ${practiceItems.length}.`
@@ -718,11 +718,7 @@ function reportText() {
 
 function openTeacherReport() {
   showDialog('Отчёт для преподавателя', `<div class="teacher-report">
-    <p class="report-note">Имя и класс можно указать перед отправкой.</p>
-    <div class="report-fields">
-      <label class="report-field">Имя и фамилия<input class="report-input" data-student="name" value="${escape(state.student.name)}" maxlength="60" autocomplete="off"></label>
-      <label class="report-field">Класс<input class="report-input" data-student="grade" value="${escape(state.student.grade)}" maxlength="12" autocomplete="off" placeholder="7А"></label>
-    </div>
+    <label class="report-field">Имя и фамилия (необязательно)<input class="report-input" id="teacher-report-name" value="${escape(state.student.name)}" maxlength="60" autocomplete="off"></label>
     <textarea id="teacher-report-text" class="report-text" aria-label="Текст отчёта" readonly rows="8">${escape(reportText())}</textarea>
     <div class="action-row">
       ${button('Скопировать отчёт','copy-teacher-report','btn primary')}
@@ -756,9 +752,8 @@ function downloadFile(content, type, filename) {
 }
 
 dialog.addEventListener('input', event => {
-  const field = event.target.dataset.student;
-  if (!field) return;
-  state.student[field] = event.target.value;
+  if (event.target.id !== 'teacher-report-name') return;
+  state.student.name = event.target.value;
   save();
   document.querySelector('#teacher-report-text').value = reportText();
   dialog.querySelector('.report-status').textContent = '';
