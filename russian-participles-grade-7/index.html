@@ -54,10 +54,10 @@ applyTheme();
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 0; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 button:disabled { cursor: default; }
-button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
 .wrap { width: min(1056px, calc(100% - 48px)); margin-inline: auto; }
@@ -166,9 +166,16 @@ footer .text-btn { font-size: .88rem; }
 dialog { width: min(calc(100% - 24px), 610px); max-height: 85dvh; padding: 22px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--paper); }
 dialog::backdrop { background: #141d3b88; }
 .dialog-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.dialog-head h2 { font-size: 1.3rem; }
+.dialog-head h2 { min-width: 0; font-size: 1.3rem; line-height: 1.25; overflow-wrap: anywhere; }
 .dialog-head button { padding-inline: 6px; }
 dialog p { margin-top: 8px; }
+.report-fields { display: grid; grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 19vw, 6.25rem); gap: 8px; margin-block: 10px 12px; }
+.report-field { display: grid; gap: 4px; font-size: .9rem; font-weight: 680; }
+.report-input, .report-text { width: 100%; min-width: 0; border: 1px solid var(--interactive-line); border-radius: 10px; padding: 9px 10px; font-size: 1rem; color: var(--ink); background: var(--paper); }
+.report-input { min-height: 44px; font-weight: 500; }
+.report-text { display: block; min-height: 96px; max-height: 25dvh; resize: vertical; background: var(--surface-tint); }
+.report-note, .report-status { color: var(--muted); font-size: .86rem; }
+.report-status:empty { display: none; }
 .skip { position: absolute; transform: translateY(-130%); }
 .skip:focus { position: fixed; top: 3px; left: 3px; transform: none; z-index: 4; color: var(--ink); background: var(--paper); padding: 8px; }
 #storage-warning { margin-bottom: 8px; }
@@ -199,6 +206,8 @@ dialog p { margin-top: 8px; }
   .dock { position: fixed; inset: auto 0 0; z-index: 2; background: var(--canvas); border-top: 1px solid var(--line); margin: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
   body.in-quiz main { padding-bottom: calc(83px + env(safe-area-inset-bottom)); }
   .action-row > .btn { flex: 1 1 auto; }
+  dialog:has(.teacher-report) { padding: 14px; max-height: 90dvh; }
+  dialog:has(.teacher-report) h2 { font-size: 1.15rem; }
 }
 @media (max-width: 400px) {
   .brand-name { display: none; }
@@ -248,7 +257,7 @@ const vh = 'Вспомни инфинитив: гласная перед -ть �
 const nh = 'Найди слово, которое поясняет действие. Задай вопрос именно от выделенной формы.';
 const blocks = [
   {
-    id:'glagol', title:'Вид, переходность и спряжение', subtitle:'Повтори, как признаки глагола влияют на образование причастий.', time:'6–8 мин',
+    id:'glagol', shortTitle:'Вид, переходность и спряжение', title:'Вид, переходность и спряжение', subtitle:'Повтори, как признаки глагола влияют на образование причастий.', time:'6–8 мин',
     rules:[
       ['Вид', 'Что делать? — несовершенный вид (рисовать). Что сделать? — совершенный (нарисовать). Причастия настоящего времени образуются от глаголов несовершенного вида.'],
       ['Переходность', 'Присоедини дополнение в винительном падеже без предлога: рисовать (что?) картину. Это переходный глагол. Возвратные глаголы на -ся/-сь непереходные. Страдательные причастия образуются от переходных глаголов.'],
@@ -270,7 +279,7 @@ const blocks = [
     ]
   },
   {
-    id:'dn', title:'Действительные причастия настоящего времени', subtitle:'Кто сам выполняет действие сейчас? Суффиксы -ущ-, -ющ-, -ащ-, -ящ-.', time:'4–6 мин',
+    id:'dn', shortTitle:'Действительные, наст. вр.', title:'Действительные причастия настоящего времени', subtitle:'Кто сам выполняет действие сейчас? Суффиксы -ущ-, -ющ-, -ащ-, -ящ-.', time:'4–6 мин',
     rules:[
       ['Как узнать', 'Плывущий мальчик — мальчик, который плывёт сам. Форма настоящего времени образуется от глагола несовершенного вида. Переходность для действительных причастий не важна.'],
       ['Как выбрать суффикс', 'Поставь глагол в форму «они»: несут → несущий, читают → читающий (I спряжение). Дышат → дышащий, строят → строящий (II спряжение).']
@@ -286,7 +295,7 @@ const blocks = [
     ]
   },
   {
-    id:'dp', title:'Действительные причастия прошедшего времени', subtitle:'Кто сам совершил действие? Суффиксы -вш- и -ш-.', time:'4–6 мин',
+    id:'dp', shortTitle:'Действительные, прош. вр.', title:'Действительные причастия прошедшего времени', subtitle:'Кто сам совершил действие? Суффиксы -вш- и -ш-.', time:'4–6 мин',
     rules:[
       ['Как узнать', 'Прочитавший книгу ученик — ученик, который прочитал книгу сам. Действительные причастия прошедшего времени образуются от глаголов обоих видов: читавший и прочитавший.'],
       ['Как выбрать суффикс', 'После основы на гласную пишем -вш-: чита-ть → чита-вш-ий. Перед -вш- сохраняется гласная из инфинитива: увид-е-ть → увид-е-вш-ий. После основы на согласную пишем -ш-: нёс → нёс-ш-ий.']
@@ -302,7 +311,7 @@ const blocks = [
     ]
   },
   {
-    id:'sn', title:'Страдательные причастия настоящего времени', subtitle:'На кого или на что направлено действие? Суффиксы -ем-, -ом-, -им-.', time:'4–6 мин',
+    id:'sn', shortTitle:'Страдательные, наст. вр.', title:'Страдательные причастия настоящего времени', subtitle:'На кого или на что направлено действие? Суффиксы -ем-, -ом-, -им-.', time:'4–6 мин',
     rules:[
       ['Как узнать', 'Читаемая учеником книга — книга, которую ученик читает. В школьных примерах исходный глагол переходный и несовершенного вида. Такие причастия образуются только там, где в языке есть употребительная форма.'],
       ['Как выбрать суффикс', 'I спряжение — обычно -ем- (читать → читаемый), в отдельных словах -ом- (вести → ведомый). II спряжение — -им- (хранить → хранимый).']
@@ -318,7 +327,7 @@ const blocks = [
     ]
   },
   {
-    id:'sp', title:'Страдательные причастия прошедшего времени', subtitle:'Действие уже совершили над предметом. Суффиксы -нн-, -енн- / -ённ-, -т-.', time:'5–7 мин',
+    id:'sp', shortTitle:'Страдательные, прош. вр.', title:'Страдательные причастия прошедшего времени', subtitle:'Действие уже совершили над предметом. Суффиксы -нн-, -енн- / -ённ-, -т-.', time:'5–7 мин',
     rules:[
       ['Как узнать', 'Собранный рюкзак — рюкзак, который собрали. Эти причастия образуются от переходных глаголов, чаще совершенного вида. Бывают и формы от несовершенного вида: крашенный мастером забор.'],
       ['Как пишутся суффиксы', 'В формах на -нн- после -ать/-ять сохраняется а или я: прочитать → прочитанный, посеять → посеянный. Во многих формах от глаголов на -ить и от других основ пишется -енн-/-ённ-: заклеить → заклеенный, решить → решённый. У ряда глаголов используется -т-: закрыть → закрытый, согнуть → согнутый.']
@@ -335,7 +344,7 @@ const blocks = [
     ]
   },
   {
-    id:'nn', title:'Отглагольные прилагательные и причастия. Н и НН', subtitle:'Различай признак и действие по смыслу, исходному глаголу и зависимым словам.', time:'7–9 мин',
+    id:'nn', shortTitle:'Отглагольные прилагательные и причастия. Н и НН', title:'Отглагольные прилагательные и причастия. Н и НН', subtitle:'Различай признак и действие по смыслу, исходному глаголу и зависимым словам.', time:'7–9 мин',
     rules:[
       ['Когда одна Н', 'В обычном случае: отглагольное прилагательное от глагола несовершенного вида без приставки и зависимых от него слов. Пример: жареная рыба. Приставку не- при проверке не учитываем: некрашеный забор.'],
       ['Когда НН', 'В формах с -нн-, -енн-/-ённ- проверь, есть ли приставка (кроме не-), совершенный вид или зависимые слова, поясняющие действие. Сравни: жареная рыба — жаренная на углях рыба — зажаренная рыба. В формах на -ованный, -ёванный и -еванный пишем НН: маринованный. Особые случаи: кованый, жёваный без зависимых слов, но кованный мастером.'],
@@ -386,6 +395,8 @@ const items = blocks.flatMap(block => block.questions);
 const known = new Map(items.map(item => [item.id, item]));
 const byId = new Map(blocks.map(block => [block.id, block]));
 const mix = byId.get('mix');
+const practiceBlocks = blocks.filter(block => block !== mix);
+const practiceItems = practiceBlocks.flatMap(block => block.questions);
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const footer = document.querySelector('#footer');
@@ -395,7 +406,7 @@ live.setAttribute('aria-live', 'polite');
 Object.assign(live.style, {position:'absolute', width:'1px', height:'1px', overflow:'hidden', clipPath:'inset(50%)'});
 document.body.append(live);
 
-const empty = () => ({answers:{}, cursors:{}, last:'', submitted:false, retry:null});
+const empty = () => ({answers:{}, cursors:{}, last:'', submitted:false, retry:null, student:{name:'',grade:''}});
 let state = empty();
 let storageError = false;
 try {
@@ -415,6 +426,7 @@ const detail = (block) => `${block.questions.length} заданий · ${block.t
 const isDone = (item) => Boolean(state.answers[item.id]?.done && (!item.id.startsWith('mix-') || state.submitted));
 const errorItems = () => items.filter(item => isDone(item) && state.answers[item.id].errors > 0);
 const completed = (questions) => questions.filter(isDone).length;
+const correctCount = (questions) => questions.filter(item => isDone(item) && state.answers[item.id].correct).length;
 const independent = (questions) => questions.filter(item => isDone(item) && state.answers[item.id].correct && !state.answers[item.id].errors && !state.answers[item.id].hint && !state.answers[item.id].usedRule).length;
 const activeBlock = () => {
   const preferred = byId.get(state.last);
@@ -424,6 +436,7 @@ const activeBlock = () => {
 const rules = (block) => `<div class="rules">${block.rules.map(([title,text]) => `<section class="rule"><h3>${escape(title)}</h3><p>${escape(text)}</p></section>`).join('')}</div>`;
 const title = (text) => `<h1 id="page-title" tabindex="-1">${escape(text)}</h1>`;
 const hasDraft = (block) => block.questions.some(item => state.answers[item.id]?.selected?.length);
+const teacherReportButton = (primary=false) => button('Отчёт для преподавателя','teacher-report',primary?'btn primary':'btn');
 let view;
 
 function readRoute() {
@@ -544,7 +557,8 @@ function report() {
     <div class="score-grid"><div class="score"><b>${finished}/${items.length}</b><span>Выполнено</span></div>
     <div class="score"><b>${independent(items)}</b><span>С первой попытки без подсказки</span></div>
     <div class="score"><b>${errs.length}</b><span>Заданий с ошибкой</span></div></div>
-    ${errs.length?`<div class="action-row">${button(state.retry && !state.retry.finished ? 'Продолжить работу над ошибками' : 'Повторить задания с ошибками','retry','btn primary')}</div>`:''}
+    <div class="action-row">${teacherReportButton(true)}
+    ${errs.length?button(state.retry && !state.retry.finished ? 'Продолжить работу над ошибками' : 'Повторить задания с ошибками','retry'):''}</div>
     <ul class="report-list">${blocks.map(block => `<li><span>${escape(block.title)}</span><button type="button" class="text-btn counter" data-action="${completed(block.questions)?'summary':'topic'}" data-id="${block.id}" aria-label="${escape(block.title)}: ${completed(block.questions)} из ${block.questions.length}">${completed(block.questions)} / ${block.questions.length}</button></li>`).join('')}</ul></section>`;
 }
 
@@ -562,11 +576,14 @@ function summary(block) {
   if (block === mix && !state.submitted) return topic(block);
   const questions = block.questions;
   const done = completed(questions);
-  const correct = questions.filter(item => isDone(item) && state.answers[item.id].correct).length;
+  const correct = correctCount(questions);
   const next = blocks[blocks.indexOf(block)+1];
   return `<section class="panel narrow"><p class="crumb">${escape(block.title)}</p>${title(block === mix?'Итог самопроверки':done === questions.length?'Блок завершён':'Результат по блоку')}
     <div class="score-grid"><div class="score"><b>${done}/${questions.length}</b><span>Выполнено</span></div><div class="score"><b>${correct}</b><span>Верных ответов</span></div><div class="score"><b>${independent(questions)}</b><span>С первой попытки без подсказки</span></div></div>
-    <div class="action-row">${done < questions.length ? button('Продолжить блок','start','btn primary',`data-id="${block.id}"`) : next ? button('Следующая тема','topic','btn primary',`data-id="${next.id}"`) : button('Все результаты','report','btn primary')}</div>
+    <div class="action-row">${done < questions.length
+      ? button('Продолжить блок','start','btn primary',`data-id="${block.id}"`)
+      : next ? button('Следующая тема','topic','btn primary',`data-id="${next.id}"`) : ''}
+    ${teacherReportButton(block === mix)}${block === mix?button('Все результаты','report'):''}</div>
     ${questions.map((item,index) => isDone(item)?reviewRow(item,state.answers[item.id],index):'').join('')}
     </section>`;
 }
@@ -658,6 +675,95 @@ function checkAnswer() {
   render(false, true);
 }
 
+function reportText() {
+  const name = state.student.name.trim().replace(/\s+/g,' ');
+  const grade = state.student.grade.trim().replace(/\s+/g,' ');
+  const done = completed(practiceItems);
+  const errors = errorItems();
+  const errorIds = new Set(errors.map(item => item.id));
+  const triedMix = mix.questions.filter(item => state.answers[item.id]?.done).length;
+  const lines = [
+    'Причастия · 7 класс',
+    ...(name ? ['Ученик: ' + name] : []),
+    ...(grade ? ['Класс: ' + grade] : []),
+    new Date().toLocaleDateString('ru-RU'),
+    '',
+    `Тренировка: выполнено ${done} из ${practiceItems.length}.`
+  ];
+  if (done) {
+    lines.push(`С первой попытки без подсказки: ${independent(practiceItems)} из ${done}.`);
+    lines.push(`Выполненных заданий с ошибкой: ${practiceItems.filter(item => errorIds.has(item.id)).length}.`);
+    lines.push('', 'По темам:');
+    for (const block of practiceBlocks) {
+      const completedInBlock = completed(block.questions);
+      if (!completedInBlock) continue;
+      const errorsInBlock = block.questions.filter(item => errorIds.has(item.id)).length;
+      const errorNote = errorsInBlock ? `, с ошибкой ${errorsInBlock}` : '';
+      lines.push(`• ${block.shortTitle} — ${completedInBlock}/${block.questions.length}, самостоятельно ${independent(block.questions)}${errorNote}.`);
+    }
+  }
+  const mixStatus = state.submitted
+    ? `верно ${correctCount(mix.questions)} из ${mix.questions.length}`
+    : hasDraft(mix) ? `ещё не сдана (проверено ${triedMix} из ${mix.questions.length})` : 'не начата';
+  lines.push('', `Самопроверка: ${mixStatus}.`);
+  if (state.retry) {
+    const checked = retryQuestions().filter(item => state.retry.answers[item.id]?.done);
+    if (checked.length) {
+      const right = checked.filter(item => state.retry.answers[item.id].correct).length;
+      lines.push(`Работа над ошибками: выполнено ${checked.length} из ${state.retry.ids.length}, верно ${right}.`);
+    }
+  }
+  return lines.join('\n');
+}
+
+function openTeacherReport() {
+  showDialog('Отчёт для преподавателя', `<div class="teacher-report">
+    <p class="report-note">Имя и класс можно указать перед отправкой.</p>
+    <div class="report-fields">
+      <label class="report-field">Имя и фамилия<input class="report-input" data-student="name" value="${escape(state.student.name)}" maxlength="60" autocomplete="off"></label>
+      <label class="report-field">Класс<input class="report-input" data-student="grade" value="${escape(state.student.grade)}" maxlength="12" autocomplete="off" placeholder="7А"></label>
+    </div>
+    <textarea id="teacher-report-text" class="report-text" aria-label="Текст отчёта" readonly rows="8">${escape(reportText())}</textarea>
+    <div class="action-row">
+      ${button('Скопировать отчёт','copy-teacher-report','btn primary')}
+      ${button('Скачать TXT','download-teacher-report')}
+    </div>
+    <p class="report-status" role="status"></p></div>`);
+}
+
+async function copyTeacherReport() {
+  const status = dialog.querySelector('.report-status');
+  const preview = document.querySelector('#teacher-report-text');
+  try {
+    await navigator.clipboard.writeText(preview.value);
+    status.textContent = 'Отчёт скопирован.';
+  } catch {
+    preview.focus();
+    preview.select();
+    status.textContent = 'Текст выделен. Выбери «Копировать» или скачай TXT.';
+  }
+}
+
+function downloadFile(content, type, filename) {
+  const url = URL.createObjectURL(new Blob([content],{type}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+dialog.addEventListener('input', event => {
+  const field = event.target.dataset.student;
+  if (!field) return;
+  state.student[field] = event.target.value;
+  save();
+  document.querySelector('#teacher-report-text').value = reportText();
+  dialog.querySelector('.report-status').textContent = '';
+});
+
 function showDialog(heading, content) {
   document.querySelector('#dialog-title').textContent = heading;
   document.querySelector('#dialog-content').innerHTML = content;
@@ -724,17 +830,14 @@ document.addEventListener('click', event => {
       save();
       go('povtor');
       break;
-    case 'offline': {
-      const url = URL.createObjectURL(new Blob([pageSource],{type:'text/html;charset=utf-8'}));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Prichastiya_7_trenazher.html';
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    case 'teacher-report': openTeacherReport(); break;
+    case 'copy-teacher-report': copyTeacherReport(); break;
+    case 'download-teacher-report':
+      downloadFile(reportText(),'text/plain;charset=utf-8','Prichastiya_7_otchet.txt');
       break;
-    }
+    case 'offline':
+      downloadFile(pageSource,'text/html;charset=utf-8','Prichastiya_7_trenazher.html');
+      break;
     case 'reset': showDialog('Сбросить прогресс?', '<p>Ответы, результаты и работа над ошибками удалятся в этом браузере.</p><div class="action-row">'+button('Сбросить прогресс','confirm-reset','btn primary')+'</div>'); break;
     case 'confirm-reset':
       state = empty();
