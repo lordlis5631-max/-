@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f5fb">
+<meta name="description" content="Тренажёр по причастиям для 7 класса. Повтори признаки глагола, суффиксы причастий и правописание Н и НН.">
+<title>Причастия · Тренажёр для 7 класса</title>
+<style>
+:root {
+  font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17243b; background: #f3f5fb; color-scheme: light;
+  --ink: #17243b; --muted: #516079; --line: #dce2ef; --blue: #3049b5; --blue-deep: #243990;
+  --paper: #fff; --mint: #b7f6d4; --ring: #526ceb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+.wrap { width: min(1056px, calc(100% - 48px)); margin-inline: auto; }
+header { background: #f3f5fb; }
+.topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 11px; background: none; border: 0; color: var(--ink); padding: 0; text-align: left; min-height: 44px; }
+.brand-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #233781; color: #fff; font: bold 1.15rem Georgia, serif; }
+.brand-name { font-weight: 780; letter-spacing: -.025em; }
+.tabs { display: flex; align-items: center; gap: 4px; }
+.tab { min-height: 44px; padding: 7px 14px; border: 0; color: var(--muted); background: transparent; border-radius: 10px; font-size: .9rem; font-weight: 680; }
+.tab[aria-current="page"] { color: #283d9b; background: #e6ebff; }
+main { padding-bottom: 34px; }
+.hero { position: relative; overflow: hidden; border-radius: 26px; background: #233781; color: white; padding: 38px 44px 40px; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); align-items: center; gap: 30px; }
+.hero:before { content: ""; z-index: -1; position: absolute; inset: 0 0 0 45%; opacity: .43; background: radial-gradient(ellipse at 86% 30%, #637ffd 0%, transparent 68%); }
+.eyebrow { font-size: .82rem; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+.hero .eyebrow { color: var(--mint); }
+h1, .serif { font: 700 clamp(2.15rem, 5vw, 4.65rem)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+.hero h1 { margin-top: 11px; }
+.hero p { color: #edf0ff; max-width: 440px; margin-top: 13px; font-size: 1.02rem; }
+.hero .btn { margin-top: 22px; background: var(--mint); color: #15362d; border: 0; }
+.hero .btn:hover { background: #d0ffe5; }
+.hero-example { padding: 23px 24px; border: 1px solid #7789d3; border-radius: 20px; background: #263a8b; }
+.hero-example .example-label { color: #d8e0ff; font-size: .85rem; font-weight: 680; }
+.hero-example .example-text { display: block; font: bold clamp(1.05rem,2.4vw,1.52rem)/1.3 Georgia, serif; margin-top: 9px; }
+.hero-example hr { border: 0; border-top: 1px solid #667ac7; margin-block: 14px; }
+.hero-example b { color: var(--mint); }
+.progress-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin-top: 18px; padding: 15px 20px; display: grid; grid-template-columns: auto minmax(70px,1fr) auto; gap: 15px; align-items: center; }
+.progress-card strong { font-size: .92rem; }
+progress { appearance: none; border: 0; display: block; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; background: #e5eafa; }
+progress::-webkit-progress-bar { background: #e5eafa; border-radius: 99px; }
+progress::-webkit-progress-value { background: #3d56ca; border-radius: 99px; }
+progress::-moz-progress-bar { background: #3d56ca; border-radius: 99px; }
+.counter { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 28px 0 12px; }
+.section-head h2 { font-size: 1.36rem; letter-spacing: -.025em; }
+.section-head p { font-size: .88rem; color: var(--muted); }
+.modules { display: grid; gap: 9px; }
+.module { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 19px; color: var(--ink); }
+.module:hover, .option:not(:disabled):hover { border-color: #8394e0; }
+.module-num { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; font-weight: 800; color: #354eaf; background: #eaf0ff; }
+.module.done .module-num { background: #dbf5e8; color: #166346; }
+.module-info { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.module-title { font-weight: 760; line-height: 1.25; }
+.module-info small { color: var(--muted); font-size: .85rem; }
+.module-status { color: var(--blue-deep); font-size: .85rem; font-weight: 680; }
+.btn { min-height: 50px; border-radius: 12px; border: 1px solid var(--line); padding: 10px 20px; color: var(--ink); background: var(--paper); font-weight: 740; text-align: center; }
+.btn:hover { background: #f2f5ff; }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: white; }
+.btn.primary:hover { background: var(--blue-deep); }
+.btn.primary:disabled { background: #e8ecf7; border-color: #e8ecf7; color: #596584; }
+.text-btn { min-height: 44px; border: 0; border-radius: 9px; background: transparent; padding: 7px 9px; color: var(--blue-deep); font-weight: 680; text-align: left; }
+.text-btn:hover { background: #e9edfc; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; padding: 0 0 16px; }
+footer .text-btn { font-size: .88rem; }
+.narrow { width: min(100%, 680px); margin-inline: auto; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 27px; }
+.panel h1 { line-height: 1.08; font-size: clamp(2rem,4.2vw,3rem); }
+.panel .lead { margin-top: 10px; color: var(--muted); }
+.action-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+.rules { display: grid; gap: 8px; margin-top: 19px; }
+.rule { padding: 12px 15px; border-radius: 12px; background: #f1f4ff; }
+.rule h3 { font-size: 1rem; margin-bottom: 3px; }
+.rule p { color: #354460; }
+.crumb { color: var(--muted); font-size: .86rem; font-weight: 700; margin-bottom: 6px; }
+.quiz { padding-top: 6px; }
+.quiz-meta { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
+.quiz-meta span:first-child { font-weight: 700; }
+.quiz-meta span:last-child { white-space: nowrap; }
+.quiz > progress { margin-bottom: 13px; }
+.question h1 { font: 760 clamp(1.17rem, 3.2vw, 1.5rem)/1.26 system-ui, sans-serif; letter-spacing: -.025em; }
+.phrase { margin: 13px 0; background: #edf1ff; color: #21346d; border-radius: 13px; padding: 13px 15px; font-weight: 690; font-size: clamp(1rem, 2.8vw, 1.24rem); overflow-wrap: anywhere; }
+.phrase mark { color: #21346d; background: #cfdbff; border-radius: 4px; padding-inline: 3px; }
+.options { display: grid; gap: 8px; }
+.options.short { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.option { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 49px; padding: 10px 12px; border: 1px solid #cbd4e7; border-radius: 12px; text-align: left; color: var(--ink); background: white; line-height: 1.3; cursor: pointer; touch-action: manipulation; }
+.option input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; accent-color: var(--blue); }
+.option span { min-width: 0; overflow-wrap: anywhere; }
+.option.checked { border-color: #6074d0; background: #edf1ff; }
+.option.good { border-color: #5da985; background: #e5f7ed; }
+.option.bad { border-color: #bd6b73; background: #fff1f3; }
+.option:has(input:disabled) { cursor: default; }
+.option:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
+.option input:focus-visible { outline: 0; }
+.tip-button { margin-top: 4px; }
+.feedback { border-radius: 12px; margin-top: 12px; padding: 11px 13px; background: #edf1ff; color: #24356b; scroll-margin-bottom: 100px; }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.good { background: #e5f7ed; color: #134d38; }
+.feedback.warn { background: #fff2dd; color: #664518; }
+.dock { display: flex; gap: 9px; margin-top: 15px; }
+.dock .primary { flex: 1; }
+.score-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 18px; }
+.score { background: #edf1ff; padding: 11px; border-radius: 12px; }
+.score b { display: block; color: #233781; font-size: clamp(1.2rem,4vw,1.75rem); line-height: 1.2; }
+.score span { color: #40506e; font-size: .82rem; overflow-wrap: anywhere; }
+.report-list { list-style: none; margin: 17px 0 0; padding: 0; }
+.report-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.review { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.review summary { cursor: pointer; font-weight: 690; min-height: 32px; }
+.review p + p { margin-top: 6px; }
+dialog { width: min(calc(100% - 24px), 610px); max-height: 85dvh; padding: 22px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: #fff; }
+dialog::backdrop { background: #141d3b88; }
+.dialog-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.dialog-head h2 { font-size: 1.3rem; }
+.dialog-head button { padding-inline: 6px; }
+dialog p { margin-top: 8px; }
+.skip { position: absolute; transform: translateY(-130%); }
+.skip:focus { position: fixed; top: 3px; left: 3px; transform: none; z-index: 4; background: white; padding: 8px; }
+#storage-warning { margin-bottom: 8px; }
+@media (max-width: 650px) {
+  .wrap { width: calc(100% - 24px); }
+  .topbar { min-height: 61px; gap: 6px; }
+  .brand { gap: 7px; }
+  .brand-icon { width: 34px; height: 34px; border-radius: 9px; font-size: 1rem; }
+  .brand-name { font-size: .94rem; }
+  .tabs { gap: 1px; }
+  .tab { font-size: .84rem; padding-inline: 8px; }
+  .hero { display: block; padding: 25px 20px 24px; border-radius: 19px; }
+  .hero h1 { margin-top: 8px; }
+  .hero p { margin-top: 9px; font-size: .94rem; }
+  .hero .btn { margin-top: 15px; width: 100%; }
+  .hero-example { display: none; }
+  .progress-card { margin-top: 12px; padding: 12px; grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .progress-card progress { grid-row: 2; grid-column: 1 / -1; }
+  .section-head { margin: 19px 0 8px; }
+  .module { padding: 12px; gap: 10px; border-radius: 13px; }
+  .module-num { flex-basis: 34px; width: 34px; height: 36px; border-radius: 10px; }
+  .module-info small { font-size: .8rem; }
+  .module-status { font-size: .8rem; }
+  .panel { padding: 15px; border-radius: 16px; }
+  .question { padding: 14px 12px 11px; }
+  .quiz-meta { font-size: .81rem; }
+  .quiz { padding-top: 0; }
+  .dock { position: fixed; inset: auto 0 0; z-index: 2; background: #f3f5fb; border-top: 1px solid var(--line); margin: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
+  body.in-quiz main { padding-bottom: calc(83px + env(safe-area-inset-bottom)); }
+  .action-row > .btn { flex: 1 1 auto; }
+}
+@media (max-width: 355px) {
+  .wrap { width: calc(100% - 18px); }
+  .module-status { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">К заданиям</a>
+<header><div class="wrap topbar">
+<button class="brand" type="button" data-action="home" aria-label="Причастия, главная"><span class="brand-icon" aria-hidden="true">Аа</span><span class="brand-name">Русский язык</span></button>
+<nav class="tabs" aria-label="Навигация">
+<button class="tab" type="button" data-action="home" id="nav-home">Темы</button>
+<button class="tab" type="button" data-action="report" id="nav-report">Результаты</button>
+</nav>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer id="footer" class="wrap">
+<button class="text-btn" type="button" data-action="offline" title="Открывается в браузере">Скачать HTML для занятий офлайн</button>
+<button class="text-btn" type="button" data-action="reset">Сбросить прогресс</button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button class="text-btn" value="cancel">Закрыть</button></form></div>
+<div id="dialog-content"></div>
+</dialog>
+<noscript><p class="wrap">Чтобы решать задания, включи JavaScript в браузере.</p></noscript>
+<script>
+const kind = ['Действительное, настоящее', 'Действительное, прошедшее', 'Страдательное, настоящее', 'Страдательное, прошедшее'];
+const type = ['Отглагольное прилагательное', 'Причастие'];
+const aspect = ['Совершенный вид', 'Несовершенный вид'];
+const trans = ['Переходный', 'Непереходный'];
+const conjugation = ['I спряжение', 'II спряжение'];
+const nn = ['Н', 'НН'];
+const q = (prompt, phrase, options, correct, hint, explain) => ({prompt, phrase, options, correct, hint, explain});
+const pick = (prompt, phrase, options, answer, hint, explain) => q(prompt, phrase, options, [answer], hint, explain);
+const spelling = (phrase, options, correct, hint, explain) => pick('Выбери правильное написание', phrase, options, correct, hint, explain);
+const identify = (phrase, correct, hint, explain) => pick('Определи разряд и время причастия', phrase, kind, correct, hint, explain);
+const letters = (phrase, correct, hint, explain) => pick('Вставь Н или НН', phrase, nn, correct, hint, explain);
+const ah = 'Задай вопрос к инфинитиву: что делать? или что сделать?';
+const th = 'Можно ли присоединить прямое дополнение в винительном падеже без предлога?';
+const sh = 'Поставь глагол в форму «они». Сравни окончания -ут/-ют и -ат/-ят.';
+const vh = 'Вспомни инфинитив: гласная перед -ть сохраняется перед -вш-.';
+const nh = 'Найди слово, которое поясняет действие. Задай вопрос именно от выделенной формы.';
+const blocks = [
+  {
+    id:'glagol', title:'Вид, переходность и спряжение', subtitle:'Повтори, как признаки глагола влияют на образование причастий.', time:'6–8 мин',
+    rules:[
+      ['Вид', 'Что делать? — несовершенный вид (рисовать). Что сделать? — совершенный (нарисовать). Причастия настоящего времени образуются от глаголов несовершенного вида.'],
+      ['Переходность', 'Присоедини дополнение в винительном падеже без предлога: рисовать (что?) картину. Это переходный глагол. Возвратные глаголы на -ся/-сь непереходные. Страдательные причастия образуются от переходных глаголов.'],
+      ['Спряжение', 'Если личное окончание ударное, определи спряжение по нему: несýт — I, летя́т — II. При безударном окончании смотри на инфинитив: на -ить обычно II (кроме брить и стелить). К II также относятся гнать, держать, дышать, слышать, смотреть, видеть, ненавидеть, обидеть, терпеть, зависеть, вертеть. Остальные глаголы с безударными окончаниями обычно относятся к I спряжению. От спряжения зависят суффиксы причастий настоящего времени.']
+    ],
+    questions:[
+      pick('Определи вид глагола', 'рисовать', aspect, 1, ah, 'Рисовать — что делать? Это глагол несовершенного вида.'),
+      pick('Определи вид глагола', 'нарисовать', aspect, 0, ah, 'Нарисовать — что сделать? Это глагол совершенного вида.'),
+      pick('От какого глагола можно образовать причастие настоящего времени?', 'Выбери один глагол.', ['прочитать','читать'], 1, ah, 'Читать — несовершенный вид: читающий, читаемый. Прочитать — совершенный вид.'),
+      pick('Определи переходность глагола', 'рисовать картину', trans, 0, th, 'Рисовать (что?) картину. Дополнение в винительном падеже без предлога, глагол переходный.'),
+      pick('Определи переходность глагола', 'гулять по парку', trans, 1, th, 'Гулять (где?) по парку. Прямого дополнения этот глагол не требует и не допускает.'),
+      pick('Определи переходность глагола', 'умываться по утрам', trans, 1, 'Посмотри, чем оканчивается глагол.', 'Умываться — возвратный глагол на -ся. Все возвратные глаголы непереходные.'),
+      pick('От какого глагола можно образовать страдательное причастие?', 'Выбери один глагол.', ['вернуться','улыбнуться','закрыть'], 2, th, 'Закрыть (что?) окно → закрытое окно. Вернуться и улыбнуться — возвратные непереходные глаголы.'),
+      pick('Определи спряжение глагола', 'сеять', conjugation, 0, 'У глагола сеять личные окончания безударные. Проверь инфинитив.', 'Сеять оканчивается на -ять и не входит в список исключений. I спряжение: сеют.'),
+      pick('Определи спряжение глагола', 'слышать', conjugation, 1, 'Проверь, есть ли этот глагол среди исключений.', 'Слышать — исключение на -ать, относится ко II спряжению. Они слышат.'),
+      pick('Определи спряжение глагола', 'стелить', conjugation, 0, 'Вспомни два школьных исключения на -ить.', 'Стелить — исключение, относится к I спряжению: стелют.'),
+      pick('Определи спряжение глагола', 'лететь — они летя́т', conjugation, 1, 'Используй ударное личное окончание.', 'Окончание -ят ударное, поэтому спряжение II.'),
+      q('Какие группы причастий можно образовать от глагола «построить»?', 'Выбери все подходящие группы.', kind, [1,3], 'Построить — что сделать? Построить (что?) дом. Проверь оба признака.', 'Глагол совершенного вида: возможны только формы прошедшего времени. Он переходный, поэтому есть и действительное («построивший»), и страдательное («построенный»).')
+    ]
+  },
+  {
+    id:'dn', title:'Действительные причастия настоящего времени', subtitle:'Кто сам выполняет действие сейчас? Суффиксы -ущ-, -ющ-, -ащ-, -ящ-.', time:'4–6 мин',
+    rules:[
+      ['Как узнать', 'Плывущий мальчик — мальчик, который плывёт сам. Форма настоящего времени образуется от глагола несовершенного вида. Переходность для действительных причастий не важна.'],
+      ['Как выбрать суффикс', 'Поставь глагол в форму «они»: несут → несущий, читают → читающий (I спряжение). Дышат → дышащий, строят → строящий (II спряжение).']
+    ],
+    questions:[
+      identify('бегущий по тропинке щенок', 0, 'Щенок сам бежит или кто-то действует на него?', 'Щенок сам бежит сейчас. Бегущий — действительное причастие настоящего времени.'),
+      spelling('нести → нес…щий письмо курьер', ['несущий','несящий','несяющий'], 0, sh, 'Они несут → несущий. При окончании -ут пишем -ущ-.'),
+      spelling('таять → та…щий снег', ['таищий','тающий','таящий'], 1, sh, 'Снега тают → тающий. При окончании -ют пишем -ющ-.'),
+      spelling('дышать → дыш…щий человек', ['дышущий','дышющий','дышащий'], 2, sh, 'Они дышат → дышащий. Дышать — исключение II спряжения, суффикс -ащ-.'),
+      spelling('клеить → кле…щий бумагу ученик', ['клеющий','клеящий'], 1, sh, 'Они клеят → клеящий. При окончании -ят пишем -ящ-.'),
+      spelling('стелиться → стел…щийся над рекой туман', ['стелящийся','стелющийся'], 1, 'Проверь форму «они» у глагола стелиться.', 'Туманы стелются → стелющийся. Стелить — исключение I спряжения. Возвратность не мешает образованию действительного причастия.'),
+      pick('Подставь причастие в нужной форме', 'Мы подошли к детям, … шалаш.', ['строящие','строящим','строющем'], 1, 'Они строят. Затем задай вопрос от «к детям».', 'Они строят → строящий. К детям (каким?) строящим: множественное число, дательный падеж.')
+    ]
+  },
+  {
+    id:'dp', title:'Действительные причастия прошедшего времени', subtitle:'Кто сам совершил действие? Суффиксы -вш- и -ш-.', time:'4–6 мин',
+    rules:[
+      ['Как узнать', 'Прочитавший книгу ученик — ученик, который прочитал книгу сам. Действительные причастия прошедшего времени образуются от глаголов обоих видов: читавший и прочитавший.'],
+      ['Как выбрать суффикс', 'После основы на гласную пишем -вш-: чита-ть → чита-вш-ий. Перед -вш- сохраняется гласная из инфинитива: увид-е-ть → увид-е-вш-ий. После основы на согласную пишем -ш-: нёс → нёс-ш-ий.']
+    ],
+    questions:[
+      identify('уснувший на диване кот', 1, 'Кот спит сейчас или уже уснул? Кто совершил действие?', 'Кот сам уснул. Уснувший — действительное причастие прошедшего времени.'),
+      spelling('увидеть → … радугу ребёнок', ['увидевший','увидивший','увидший'], 0, vh, 'Увидеть → увидевший. Перед -вш- сохраняется е из инфинитива.'),
+      spelling('клеить → … макет ученик', ['клевший','клеевший','клеивший'], 2, vh, 'Клеить → клеивший. Перед -вш- сохраняется и из инфинитива.'),
+      spelling('посеять → … рожь фермер', ['посеевший','посеявший'], 1, vh, 'Посеять → посеявший. Перед -вш- сохраняется я.'),
+      spelling('привезти → … груз водитель', ['привёзвший','привёсший','привёзший'], 2, 'Поставь глагол в прошедшее время: он привёз.', 'Привёз → привёзший. Основа заканчивается на согласную з, поэтому пишем -ш-.'),
+      spelling('вырасти → … за лето щенок', ['выросший','выросвший','выраставший'], 0, 'Скажи: «щенок за лето …». Используй глагол вырасти.', 'Щенок вырос → выросший. После согласной с пишем -ш-. «Вырастать» — другой глагол.'),
+      pick('Подставь причастие в нужной форме', 'Мы подошли к реке, … за ночь. (замёрзнуть)', ['замёрзшую','замёрзнувшая','замёрзшей'], 2, 'От формы «замёрз» образуй причастие. К реке какой?', 'Замёрз → замёрзший. К реке (какой?) замёрзшей: женский род, единственное число, дательный падеж.')
+    ]
+  },
+  {
+    id:'sn', title:'Страдательные причастия настоящего времени', subtitle:'На кого или на что направлено действие? Суффиксы -ем-, -ом-, -им-.', time:'4–6 мин',
+    rules:[
+      ['Как узнать', 'Читаемая учеником книга — книга, которую ученик читает. В школьных примерах исходный глагол переходный и несовершенного вида. Такие причастия образуются только там, где в языке есть употребительная форма.'],
+      ['Как выбрать суффикс', 'I спряжение — обычно -ем- (читать → читаемый), в отдельных словах -ом- (вести → ведомый). II спряжение — -им- (хранить → хранимый).']
+    ],
+    questions:[
+      identify('обсуждаемый на уроке рассказ', 2, 'Рассказ сам что-то делает или его обсуждают?', 'Рассказ обсуждают сейчас. Обсуждаемый — страдательное причастие настоящего времени.'),
+      spelling('проверять → проверя…мый ответ', ['проверяимый','проверяемый'], 1, 'Они проверяют. Какое это спряжение?', 'Проверяют — I спряжение. Проверяемый пишется с -ем-.'),
+      spelling('хранить → хран…мый в музее экспонат', ['хранимый','хранемый'], 0, 'Они хранят. Какое это спряжение?', 'Хранят — II спряжение. Хранимый пишется с -им-.'),
+      spelling('видеть → вид…мый с берега маяк', ['видомый','видемый','видимый'], 2, 'Видеть входит в список исключений. Вспомни спряжение.', 'Видеть — исключение II спряжения. Видимый пишется с -им-.'),
+      spelling('вести → вед…мый экскурсоводом отряд', ['ведемый','ведомый','ведимый'], 1, 'Вести — I спряжение. В этой форме закрепился редкий суффикс.', 'Ведут — I спряжение. Ведомый пишется с редким суффиксом -ом-.'),
+      pick('От какого глагола образуется страдательное причастие настоящего времени?', 'Проверь и вид, и переходность.', ['прочитать','гулять','обсуждать'], 2, 'Нужен глагол несовершенного вида, к которому можно поставить вопрос «что?».', 'Обсуждать (что?) фильм → обсуждаемый. Прочитать — совершенный вид, гулять — непереходный глагол.'),
+      pick('Подставь причастие в нужной форме', 'Мы говорили о фильме, … в кружке. (обсуждать)', ['обсуждаемым','обсуждаемом','обсуждающем'], 1, 'Они обсуждают фильм. О фильме каком?', 'Обсуждаемый — страдательное причастие с -ем-. О фильме (каком?) обсуждаемом — предложный падеж.')
+    ]
+  },
+  {
+    id:'sp', title:'Страдательные причастия прошедшего времени', subtitle:'Действие уже совершили над предметом. Суффиксы -нн-, -енн- / -ённ-, -т-.', time:'5–7 мин',
+    rules:[
+      ['Как узнать', 'Собранный рюкзак — рюкзак, который собрали. Эти причастия образуются от переходных глаголов, чаще совершенного вида. Бывают и формы от несовершенного вида: крашенный мастером забор.'],
+      ['Как пишутся суффиксы', 'В формах на -нн- после -ать/-ять сохраняется а или я: прочитать → прочитанный, посеять → посеянный. Во многих формах от глаголов на -ить и от других основ пишется -енн-/-ённ-: заклеить → заклеенный, решить → решённый. У ряда глаголов используется -т-: закрыть → закрытый, согнуть → согнутый.']
+    ],
+    questions:[
+      identify('собранный туристом рюкзак', 3, 'Рюкзак собрали или он сам что-то сделал?', 'Рюкзак уже собрали. Собранный — страдательное причастие прошедшего времени.'),
+      spelling('прочитать → прочит… книга', ['прочитенная','прочитанная','прочитаная'], 1, 'В форме с -нн- сохрани гласную из инфинитива на -ать.', 'Прочитать → прочитанная. Перед -нн- сохраняется а.'),
+      spelling('посеять → посе… рожь', ['посеянная','посеенная','посеяная'], 0, 'Найди гласную перед -ть в инфинитиве посеять.', 'Посеять → посеянная. Перед -нн- сохраняется я.'),
+      spelling('заклеить → закле… конверт', ['заклеянный','заклеинный','заклеенный'], 2, 'У этого глагола на -ить образуется форма с -енн-.', 'Заклеить → заклеенный. Здесь пишется суффикс -енн-, буква и из инфинитива не сохраняется.'),
+      spelling('решить → реш… задача', ['решённая','решонная','решанная'], 0, 'Скажи: «задачу решили, значит, она…». Послушай ударную гласную.', 'Решить → решённая. Здесь пишется -ённ-.'),
+      pick('Выбери суффикс причастия', 'закрытый шкаф', ['-нн-','-ённ-','-т-'], 2, 'Сравни закрыть и закрытый. Окончание — -ый.', 'После основы закры- стоит суффикс -т-, затем окончание -ый.'),
+      pick('В каком ряду от всех глаголов образуются страдательные причастия прошедшего времени?', 'Проверь переходность каждого глагола.', ['согреть, вернуться, вымыть','согреть, вернуть, вымыть','согреться, вернуть, вымыть'], 1, 'Можно ли сказать «вымыть что?», «вернуть что?», «согреть что?»', 'Согреть, вернуть и вымыть — переходные: согретый, возвращённый, вымытый. Возвратные формы согреться и вернуться непереходные.'),
+      pick('Подставь причастие в нужной форме', 'На стенде висели рисунки, … учениками. (выполнить)', ['выполнившие','выполненными','выполненные'], 2, 'Рисунки выполнили ученики. Висели рисунки (какие?).', 'Рисунки (какие?) выполненные учениками. Это страдательное причастие прошедшего времени, множественное число, именительный падеж.')
+    ]
+  },
+  {
+    id:'nn', title:'Отглагольные прилагательные и причастия. Н и НН', subtitle:'Различай признак и действие по смыслу, исходному глаголу и зависимым словам.', time:'7–9 мин',
+    rules:[
+      ['Когда одна Н', 'В обычном случае: отглагольное прилагательное от глагола несовершенного вида без приставки и зависимых от него слов. Пример: жареная рыба. Приставку не- при проверке не учитываем: некрашеный забор.'],
+      ['Когда НН', 'В формах с -нн-, -енн-/-ённ- проверь, есть ли приставка (кроме не-), совершенный вид или зависимые слова, поясняющие действие. Сравни: жареная рыба — жаренная на углях рыба — зажаренная рыба. В формах на -ованный, -ёванный и -еванный пишем НН: маринованный. Особые случаи: кованый, жёваный без зависимых слов, но кованный мастером.'],
+      ['К чему относится слово', '«Жареная рыба с лимоном»: с лимоном подали рыбу. «Жаренная на углях рыба»: на углях её жарили. Зависимое слово проверяем вопросом от действия.'],
+      ['Краткая форма', 'В кратком страдательном причастии пишется одна Н: задача решена. Формы с суффиксом -т- проверяются отдельно: куртка сшита.']
+    ],
+    questions:[
+      pick('Что такое выделенное слово?', 'На обед подали |жареный| картофель.', type, 0, 'Есть ли слова, которые поясняют, где, как или кем жарили картофель?', 'Жарить — несовершенный вид. Слово «жареный» обозначает признак блюда. Приставки и зависимых слов нет: одна Н.'),
+      pick('Что такое выделенное слово?', 'На обед подали картофель, |жаренный| на углях.', type, 1, nh, 'Жаренный (где?) на углях. Это полное страдательное причастие с зависимыми словами: НН.'),
+      letters('В мастерской стоял краше…ый шкаф.', 0, 'Приставки нет. Есть ли зависимое слово при «краше…ый»?', 'Красить — несовершенный вид. Крашеный шкаф — отглагольное прилагательное без приставки и зависимых слов: одна Н.'),
+      letters('Во дворе стоял забор, краше…ый вчера.', 1, nh, 'Крашенный (когда?) вчера. «Вчера» относится к действию: НН.'),
+      letters('На витрине лежала копчё…ая колбаса с этикеткой.', 0, 'Попробуй задать два вопроса: колбаса с чем? Коптили с чем?', 'Этикетка была у колбасы. «С этикеткой» поясняет существительное. Копчёная — отглагольное прилагательное, одна Н.'),
+      letters('На столе лежали печё…ые в духовке груши.', 1, nh, 'Печённые (где?) в духовке. Это зависимые от причастия слова: НН.'),
+      letters('На доске висел выполне…ый чертёж.', 1, 'Восстанови инфинитив и определи его вид.', 'Выполнить — что сделать? Полное причастие «выполненный» пишется с НН.'),
+      letters('За домом был некраше…ый забор.', 0, 'Учитывается ли приставка не-? Есть ли зависимые слова?', 'Красить — несовершенный вид. Не- само по себе не даёт НН. Некрашеный забор — одна Н.'),
+      letters('К ужину принесли маринова…ые грибы.', 1, 'Вспомни, как пишутся формы на -ованный.', 'В слове «маринованные» пишется НН. В форме есть сочетание -ованн-.'),
+      letters('На воротах висел кова…ый замок.', 0, 'Вспомни пары «кованый» и «кованный мастером».', 'Кованый без зависимых слов пишется с одной Н. В слове «ковать» -ов- входит в корень.'),
+      letters('На стене висел щит, кова…ый мастером.', 1, nh, 'Кованный (кем?) мастером. С зависимым словом здесь пишется НН.'),
+      letters('Работа выполне…а к сроку.', 0, 'Проверь, полная форма или краткая: работа какая или что с ней сделали?', 'Работа выполнена (кем-то). Это краткое страдательное причастие, пишется одна Н.'),
+      pick('Выбери верное объяснение', 'Мы купили плетё…ые из ивы корзины.', ['Н: «из ивы» поясняет слово «корзины»','НН: «из ивы» поясняет, из чего плели','НН: «плести» — совершенного вида'], 1, nh, 'Плетённые (из чего?) из ивы. Слова поясняют действие, поэтому пишем НН. Плести — несовершенный вид.')
+    ]
+  },
+  {
+    id:'mix', title:'Смешанная самопроверка', subtitle:'Проверь все темы. Ответы и объяснения откроются после сдачи.', time:'5–7 мин',
+    rules:[],
+    questions:[
+      q('Отметь все глаголы, от которых образуется страдательное причастие прошедшего времени', 'Выбери все подходящие ответы.', ['разбудить','проснуться','посадить','подняться'], [0,2], 'Проверь, к каким глаголам можно присоединить дополнение без предлога.', 'Разбудить (кого?) ребёнка → разбуженный. Посадить (что?) дерево → посаженное. Проснуться и подняться — возвратные непереходные глаголы.'),
+      identify('развешанные на стене фотографии', 3, 'Фотографии кто-то развесил. Когда произошло действие?', 'Фотографии развешали. Это страдательное причастие прошедшего времени.'),
+      identify('летящие над полем птицы', 0, 'Кто сам летит? Действие происходит сейчас или происходило раньше?', 'Птицы летят сами. Это действительное причастие настоящего времени.'),
+      spelling('держать → держ…щий фонарь сторож', ['держущий','держащий','держящий'], 1, sh, 'Держать — исключение II спряжения. Держат → держащий, суффикс -ащ-.'),
+      spelling('затеять → … спор ученик', ['затеявший','затеевший','затеивший'], 0, vh, 'Затеять → затеявший. Перед -вш- сохраняется я.'),
+      spelling('любить → люб…мый в семье праздник', ['любомый','любемый','любимый'], 2, 'Определи спряжение глагола любить.', 'Любить — II спряжение. Любимый пишется с -им-.'),
+      pick('В каком ряду оба причастия содержат суффикс -нн-?', 'Смотри на суффикс целиком.', ['решённый, закрытый','выбранный, посеянный','заклеенный, вымытый'], 1, 'Найди слова с -нн- после а или я. Отдели их от форм с -енн-/-ённ- и -т-.', 'Выбра-нн-ый и посея-нн-ый. В остальных рядах встречаются -енн-/-ённ- и -т-.'),
+      q('В каких словах пишется НН?', 'Отметь все подходящие варианты.', ['сушё…ые яблоки','жаре…ая в масле рыба','варё…ое яйцо','среза…ый цветок'], [1,3], 'Проверь исходный глагол и зависимые слова в каждом варианте.', 'Жаренная (в чём?) в масле — НН, есть зависимые слова. Срезанный — НН, от глагола срезать совершенного вида. Сушёные — одна Н, варёное — одна Н.'),
+      pick('Выбери верное объяснение', 'Сушё…ые яблоки с мёдом. Мёд подали отдельно.', ['НН: «с мёдом» поясняет, как сушили','Н: прилагательное от «сушить», зависимых слов у прилагательного нет','НН: «сушить» — глагол совершенного вида'], 1, nh, 'Сушить — несовершенный вид, приставки нет. Мёд подали к яблокам. «С мёдом» относится к яблокам, поэтому сушёные пишется с одной Н.'),
+      pick('Закончи предложение', 'Мы говорили о книге, … редактором. (проверять)', ['проверяемой','проверяющей','проверяемую'], 0, 'Книгу проверяют. Какой вопрос задаём от «о книге»?', 'Проверять — переходный глагол несовершенного вида, I спряжение. Проверяемый пишется с -ем-. О книге (какой?) проверяемой — предложный падеж.')
+    ]
+  }
+];
+blocks.forEach((block) => block.questions.forEach((item, index) => {
+  item.id = block.id + '-' + index;
+}));
+
+</script>
+<script>
+const key = 'russian-participles-grade7-v1';
+const items = blocks.flatMap(block => block.questions);
+const known = new Map(items.map(item => [item.id, item]));
+const byId = new Map(blocks.map(block => [block.id, block]));
+const mix = byId.get('mix');
+const app = document.querySelector('#app');
+const dialog = document.querySelector('#dialog');
+const footer = document.querySelector('#footer');
+const pageSource = '<!doctype html>\n' + document.documentElement.outerHTML;
+const live = document.createElement('div');
+live.setAttribute('aria-live', 'polite');
+Object.assign(live.style, {position:'absolute', width:'1px', height:'1px', overflow:'hidden', clipPath:'inset(50%)'});
+document.body.append(live);
+
+const empty = () => ({answers:{}, cursors:{}, last:'', submitted:false, retry:null});
+let state = empty();
+let storageError = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || 'null');
+  if (saved?.answers && saved?.cursors) state = {...state, ...saved};
+} catch { storageError = true; }
+
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch { storageError = true; }
+}
+const escape = (value) => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const phraseHtml = (value) => escape(value).replace(/\|([^|]+)\|/g, '<mark>$1</mark>');
+const button = (label, action, cls='btn', extra='') => `<button type="button" class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
+const progress = (value, max, label) => `<progress value="${value}" max="${max}" aria-label="${label}"></progress>`;
+const detail = (block) => `${block.questions.length} заданий · ${block.time}`;
+const isDone = (item) => Boolean(state.answers[item.id]?.done && (!item.id.startsWith('mix-') || state.submitted));
+const errorItems = () => items.filter(item => isDone(item) && state.answers[item.id].errors > 0);
+const completed = (questions) => questions.filter(isDone).length;
+const independent = (questions) => questions.filter(item => isDone(item) && state.answers[item.id].correct && !state.answers[item.id].errors && !state.answers[item.id].hint && !state.answers[item.id].usedRule).length;
+const activeBlock = () => {
+  const preferred = byId.get(state.last);
+  if (preferred && completed(preferred.questions) < preferred.questions.length) return preferred;
+  return blocks.find(block => completed(block.questions) < block.questions.length);
+};
+const rules = (block) => `<div class="rules">${block.rules.map(([title,text]) => `<section class="rule"><h3>${escape(title)}</h3><p>${escape(text)}</p></section>`).join('')}</div>`;
+const title = (text) => `<h1 id="page-title" tabindex="-1">${escape(text)}</h1>`;
+const hasDraft = (block) => block.questions.some(item => state.answers[item.id]?.selected?.length);
+let view;
+
+function readRoute() {
+  const [page, id] = location.hash.slice(1).split('/');
+  if (page === 'resultaty') return {page:'report'};
+  if (page === 'povtor' && state.retry?.ids.length) return {page:'retry'};
+  if (page === 'otvety' && byId.has(id)) return {page:'summary', block:byId.get(id)};
+  if (byId.has(id) && (page === 'tema' || page === 'zadaniya')) return {page:page === 'tema' ? 'topic' : 'quiz', block:byId.get(id)};
+  return {page:'home'};
+}
+
+function go(route) {
+  if (location.hash === '#' + route || (!location.hash && route === 'temy')) render(true);
+  else location.hash = route;
+}
+
+function home() {
+  const next = activeBlock();
+  const total = completed(items);
+  const started = total > 0 || blocks.some(hasDraft);
+  const start = next
+    ? button(started ? 'Продолжить тренировку' : 'Начать с повторения', started ? 'continue' : 'topic', 'btn', `data-id="${next.id}"`)
+    : button('Открыть результаты', 'report');
+  return `<section class="hero"><div><div class="eyebrow">7 класс · тренажёр</div>${title('Причастия')}
+    <p>Повтори признаки глагола, потренируй четыре группы причастий и проверь себя на Н и НН.</p>${start}</div>
+    <div class="hero-example"><div class="example-label">Сравни написание</div><span class="example-text">печё<b>н</b>ый картофель</span><hr><span class="example-text">картофель, печё<b>нн</b>ый в духовке</span></div></section>
+    <section class="progress-card" aria-label="Общий прогресс"><strong>Твой прогресс</strong>${progress(total, items.length, 'Общий прогресс')}<span class="counter">${total} из ${items.length}</span></section>
+    <div class="section-head"><h2>Темы</h2><p>${blocks.length} блоков</p></div>
+    <div class="modules">${blocks.map((block, index) => {
+      const done = completed(block.questions);
+      const full = done === block.questions.length;
+      return `<button type="button" class="module ${full?'done':''}" data-action="topic" data-id="${block.id}">
+        <span class="module-num" aria-hidden="true">${full?'✓':index+1}</span><span class="module-info"><span class="module-title">${escape(block.title)}</span><small>${detail(block)}</small></span>
+        ${done? `<span class="module-status">${done}/${block.questions.length}</span>` : ''}</button>`;
+    }).join('')}</div>`;
+}
+
+function topic(block) {
+  const done = completed(block.questions);
+  const full = done === block.questions.length;
+  const content = block.rules.length ? rules(block) : `<div class="feedback">Выполни все задания и нажми «Сдать». После этого откроются результат и разбор.</div>`;
+  return `<section class="narrow panel"><p class="crumb">${detail(block)}</p>${title(block.title)}
+    <p class="lead">${escape(block.subtitle)}</p>${content}
+    <div class="action-row">${button(full ? 'Открыть разбор' : done || hasDraft(block) ? 'Продолжить' : 'Начать задания', full?'summary':'start','btn primary',`data-id="${block.id}"`)}</div></section>`;
+}
+
+function retryQuestions() {
+  return state.retry.ids.map(id => known.get(id)).filter(Boolean);
+}
+function quizContext() {
+  const repeat = view.page === 'retry';
+  const block = view.block;
+  const questions = repeat ? retryQuestions() : block.questions;
+  const isMix = !repeat && block === mix;
+  const records = repeat ? state.retry.answers : state.answers;
+  const first = questions.findIndex(item => !records[item.id]?.done);
+  const savedIndex = repeat ? state.retry.cursor : state.cursors[block.id];
+  const index = Math.max(0, Math.min(questions.length - 1, savedIndex ?? first));
+  const item = questions[index];
+  const record = records[item.id] ??= {selected:[], errors:0, hint:false, done:false, correct:false, tried:[]};
+  return {repeat, block, questions, isMix, records, index, item, record};
+}
+
+function optionsHtml(item, record, showFeedback) {
+  return `<div class="options ${item.options.every(option => option.length <= 6) ? 'short':''}" role="group" aria-labelledby="page-title">${item.options.map((option, index) => {
+    const checked = record.selected.includes(index);
+    const good = showFeedback && item.correct.includes(index);
+    const bad = showFeedback && checked && !good;
+    return `<label class="option ${checked?'checked':''} ${good?'good':bad?'bad':''}">
+      <input type="${item.correct.length>1?'checkbox':'radio'}" name="answer" value="${index}" ${checked?'checked':''} ${showFeedback?'disabled':''}>
+      <span>${escape(option)}${good?' <strong>✓</strong>':bad?' <strong>✗</strong>':''}</span></label>`;
+  }).join('')}</div>`;
+}
+
+function feedbackHtml(item, record, isMix, repeat) {
+  if (isMix) return '';
+  if (record.done) {
+    const display = record.correct ? 'Верно' : 'Разбор';
+    const answer = item.correct.map(index => item.options[index]).join(' · ');
+    return `<div class="feedback ${record.correct?'good':'warn'}" id="feedback"><strong>${display}${record.correct?'':': '+escape(answer)}</strong><p>${escape(item.explain)}</p></div>`;
+  }
+  if (record.hint || record.errors) {
+    return `<div class="feedback ${record.errors?'warn':''}" id="feedback"><strong>${record.errors?'Попробуй ещё раз':'Подсказка'}</strong><p>${escape(item.hint)}</p></div>`;
+  }
+  return !repeat || item.hint ? button('Подсказка','hint','text-btn tip-button') : '';
+}
+
+function quiz() {
+  const {repeat, block, questions, isMix, index, item, record} = quizContext();
+  if (!repeat && (isMix ? state.submitted : completed(questions) === questions.length && state.cursors[block.id] == null)) return summary(block);
+  const atEnd = index === questions.length - 1;
+  const label = isMix ? (atEnd?'Сдать':'Дальше') : record.done ? (atEnd?'К результату':'Дальше') : 'Проверить';
+  const enabled = (record.done && !isMix) || (record.selected.length > 0 && (isMix || !record.errors || !same(record.selected, record.tried)));
+  const extra = (!isMix && !repeat) ? button('Памятка','rules') : isMix && index > 0 ? button('Назад','previous') : '';
+  return `<section class="quiz narrow"><div class="quiz-meta"><span>${escape(repeat?'Работа над ошибками':block.title)}</span><span>${index+1} из ${questions.length}</span></div>
+    ${progress(index+1, questions.length,'Текущее задание')}
+    <section class="question panel">${title(item.prompt)}
+    <p class="phrase">${phraseHtml(item.phrase)}</p>
+    ${optionsHtml(item, record, record.done && !isMix)}
+    ${feedbackHtml(item, record, isMix, repeat)}
+    </section>
+    <div class="dock" aria-label="Действия с заданием">${extra}${button(label,'answer','btn primary',`id="submit-answer" ${enabled?'':'disabled'}`)}</div></section>`;
+}
+
+function report() {
+  const errs = errorItems();
+  const finished = completed(items);
+  return `<section class="panel narrow">${title('Результаты')}
+    <div class="score-grid"><div class="score"><b>${finished}/${items.length}</b><span>Выполнено</span></div>
+    <div class="score"><b>${independent(items)}</b><span>С первой попытки без подсказки</span></div>
+    <div class="score"><b>${errs.length}</b><span>Заданий с ошибкой</span></div></div>
+    ${errs.length?`<div class="action-row">${button(state.retry && !state.retry.finished ? 'Продолжить работу над ошибками' : 'Повторить задания с ошибками','retry','btn primary')}</div>`:''}
+    <ul class="report-list">${blocks.map(block => `<li><span>${escape(block.title)}</span><button type="button" class="text-btn counter" data-action="${completed(block.questions)?'summary':'topic'}" data-id="${block.id}" aria-label="${escape(block.title)}: ${completed(block.questions)} из ${block.questions.length}">${completed(block.questions)} / ${block.questions.length}</button></li>`).join('')}</ul></section>`;
+}
+
+function reviewRow(item, record, index) {
+  const right = item.correct.map(value => item.options[value]).join(' · ');
+  const answerIndex = record.tried?.length ? record.tried : record.selected;
+  const answer = answerIndex.map(value => item.options[value]).join(' · ');
+  const outcome = record.errors ? (record.correct ? 'Исправлено' : 'Ошибка') : record.hint || record.usedRule ? 'Верно с подсказкой' : 'Верно';
+  return `<details class="review"><summary>${index+1}. ${phraseHtml(item.phrase)} · ${outcome}</summary>
+    ${answer?`<p><b>${record.tried?.length?'Первая попытка':'Твой ответ'}:</b> ${escape(answer)}</p>`:''}
+    <p><b>Правильный ответ:</b> ${escape(right)}</p><p>${escape(item.explain)}</p></details>`;
+}
+
+function summary(block) {
+  if (block === mix && !state.submitted) return topic(block);
+  const questions = block.questions;
+  const done = completed(questions);
+  const correct = questions.filter(item => isDone(item) && state.answers[item.id].correct).length;
+  const next = blocks[blocks.indexOf(block)+1];
+  return `<section class="panel narrow"><p class="crumb">${escape(block.title)}</p>${title(block === mix?'Итог самопроверки':done === questions.length?'Блок завершён':'Результат по блоку')}
+    <div class="score-grid"><div class="score"><b>${done}/${questions.length}</b><span>Выполнено</span></div><div class="score"><b>${correct}</b><span>Верных ответов</span></div><div class="score"><b>${independent(questions)}</b><span>С первой попытки без подсказки</span></div></div>
+    <div class="action-row">${done < questions.length ? button('Продолжить блок','start','btn primary',`data-id="${block.id}"`) : next ? button('Следующая тема','topic','btn primary',`data-id="${next.id}"`) : button('Все результаты','report','btn primary')}</div>
+    ${questions.map((item,index) => isDone(item)?reviewRow(item,state.answers[item.id],index):'').join('')}
+    </section>`;
+}
+
+function retrySummary() {
+  const questions = retryQuestions();
+  const correct = questions.filter(item => state.retry.answers[item.id]?.correct).length;
+  return `<section class="panel narrow">${title('Работа над ошибками завершена')}<p class="lead">Верных ответов в повторе: ${correct} из ${questions.length}.</p>
+    <div class="action-row">${button('К результатам','report','btn primary')}</div>
+    ${questions.map((item,index) => reviewRow(item,state.retry.answers[item.id],index)).join('')}</section>`;
+}
+
+function render(focus=false, scrollFeedback=false) {
+  view = readRoute();
+  const practice = view.page === 'quiz' && !(completed(view.block.questions) === view.block.questions.length && state.cursors[view.block.id] == null)
+    || view.page === 'retry' && !state.retry.finished;
+  const views = {home, topic:()=>topic(view.block), quiz, report, summary:()=>summary(view.block), retry:()=>state.retry.finished?retrySummary():quiz()};
+  app.innerHTML = (storageError?'<p class="feedback warn" id="storage-warning" role="status">Браузер может не сохранить прогресс после закрытия страницы.</p>':'') + views[view.page]();
+  document.body.classList.toggle('in-quiz', practice);
+  footer.hidden = practice;
+  document.querySelector('#nav-home').setAttribute('aria-current', view.page === 'home' ? 'page' : 'false');
+  document.querySelector('#nav-report').setAttribute('aria-current', view.page === 'report' ? 'page' : 'false');
+  if (focus) {
+    window.scrollTo(0,0);
+    document.querySelector('#page-title')?.focus({preventScroll:true});
+  }
+  if (scrollFeedback) {
+    const feedback = document.querySelector('#feedback');
+    if (feedback) {
+      live.textContent = feedback.innerText;
+      const dock = document.querySelector('.dock');
+      const limit = getComputedStyle(dock).position === 'fixed' ? dock.getBoundingClientRect().top : innerHeight;
+      if (feedback.getBoundingClientRect().bottom > limit) feedback.scrollIntoView({block:'end'});
+    }
+    const target = document.querySelector('#submit-answer:not(:disabled)') || document.querySelector('.option input:not(:disabled):checked');
+    target?.focus({preventScroll:true});
+  }
+}
+
+function same(first, second) {
+  return first.length === second.length && first.every(value => second.includes(value));
+}
+
+function nextQuestion(context) {
+  const {repeat, block, index, questions, isMix} = context;
+  if (index < questions.length - 1) {
+    if (repeat) state.retry.cursor = index + 1;
+    else state.cursors[block.id] = index + 1;
+    save();
+    render(true);
+    return;
+  }
+  if (repeat) {
+    state.retry.finished = true;
+    save();
+    render(true);
+  } else {
+    if (isMix) state.submitted = true;
+    delete state.cursors[block.id];
+    save();
+    go('otvety/' + block.id);
+  }
+}
+
+function checkAnswer() {
+  const context = quizContext();
+  const {item, record, isMix} = context;
+  if (record.done && !isMix) return nextQuestion(context);
+  if (!record.selected.length || (record.errors && !isMix && same(record.tried, record.selected))) return;
+  const correct = same(record.selected, item.correct);
+  if (isMix) {
+    Object.assign(record, {done:true, correct, errors:correct ? 0 : 1, tried:correct ? [] : [...record.selected]});
+    return nextQuestion(context);
+  }
+  if (!correct) {
+    record.errors++;
+    if (record.errors === 1) record.tried = [...record.selected];
+  }
+  record.correct = correct;
+  record.done = correct || record.errors >= 2;
+  save();
+  render(false, true);
+}
+
+function showDialog(heading, content) {
+  document.querySelector('#dialog-title').textContent = heading;
+  document.querySelector('#dialog-content').innerHTML = content;
+  dialog.showModal();
+}
+
+app.addEventListener('change', event => {
+  if (!(event.target instanceof HTMLInputElement) || event.target.name !== 'answer') return;
+  const {record, isMix} = quizContext();
+  const choices = [...app.querySelectorAll('input[name="answer"]')];
+  record.selected = choices.filter(input => input.checked).map(input => Number(input.value));
+  for (const input of choices) input.closest('label').classList.toggle('checked', input.checked);
+  document.querySelector('#submit-answer').disabled = !record.selected.length || !isMix && record.errors > 0 && same(record.tried, record.selected);
+  save();
+});
+
+document.addEventListener('click', event => {
+  const control = event.target.closest('button[data-action]');
+  if (!control) return;
+  const {action, id} = control.dataset;
+  switch (action) {
+    case 'home': go('temy'); break;
+    case 'report': go('resultaty'); break;
+    case 'topic': go('tema/' + id); break;
+    case 'summary': go('otvety/' + id); break;
+    case 'continue':
+    case 'start':
+      state.last = id;
+      save();
+      go('zadaniya/' + id);
+      break;
+    case 'answer': checkAnswer(); break;
+    case 'previous': {
+      const {block,index} = quizContext();
+      state.cursors[block.id] = Math.max(0,index-1);
+      save();
+      render(true);
+      break;
+    }
+    case 'hint': {
+      quizContext().record.hint = true;
+      save();
+      render(false,true);
+      break;
+    }
+    case 'rules': {
+      const {record} = quizContext();
+      if (!record.done) {
+        record.usedRule = true;
+        save();
+      }
+      showDialog('Памятка',rules(view.block));
+      break;
+    }
+    case 'retry':
+      if (!state.retry || state.retry.finished) state.retry = {ids:errorItems().map(item=>item.id), answers:{}, cursor:0, finished:false};
+      save();
+      go('povtor');
+      break;
+    case 'offline': {
+      const url = URL.createObjectURL(new Blob([pageSource],{type:'text/html;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Prichastiya_7_trenazher.html';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      break;
+    }
+    case 'reset': showDialog('Сбросить прогресс?', '<p>Ответы, результаты и работа над ошибками удалятся в этом браузере.</p><div class="action-row">'+button('Сбросить прогресс','confirm-reset','btn primary')+'</div>'); break;
+    case 'confirm-reset':
+      state = empty();
+      save();
+      dialog.close();
+      go('temy');
+      break;
+  }
+});
+
+window.addEventListener('hashchange',()=>render(true));
+render();
+
+</script>
+</body>
+</html>
