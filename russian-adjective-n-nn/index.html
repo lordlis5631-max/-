@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5fb">
+<meta name="description" content="Н и НН в прилагательных и причастиях. Повторение морфологических признаков, согласования и два пошаговых разбора.">
+<title>Н и НН в прилагательных · Тренажёр</title>
+<script>
+const themeKey = 'russian-adjective-n-nn-theme';
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let selectedTheme = null;
+try {
+  const savedTheme = localStorage.getItem(themeKey);
+  if (savedTheme === 'light' || savedTheme === 'dark') selectedTheme = savedTheme;
+} catch {}
+function applyTheme() {
+  const dark = (selectedTheme || (systemTheme.matches ? 'dark' : 'light')) === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#111725' : '#f3f5fb';
+  const control = document.querySelector('#theme-toggle');
+  if (control) {
+    control.setAttribute('aria-pressed', String(dark));
+    control.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    control.querySelector('.theme-icon').textContent = dark ? '☀' : '☾';
+  }
+}
+applyTheme();
+</script>
+<style>
+:root {
+  font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink); background: var(--canvas); color-scheme: light;
+  --ink: #17243b; --muted: #516079; --line: #dce2ef; --blue: #3049b5; --blue-deep: #243990;
+  --canvas: #f3f5fb; --paper: #fff; --mint: #b7f6d4; --ring: #526ceb;
+  --surface-tint: #edf1ff; --surface-hover: #e6ebff; --surface-disabled: #e8ecf7;
+  --tint-text: #21346d; --strong-accent: #233781; --mark: #cfdbff;
+  --interactive-line: #cbd4e7; --selected-line: #6074d0; --progress-fill: #3d56ca;
+  --correct-bg: #e5f7ed; --correct-text: #134d38; --correct-line: #5da985;
+  --wrong-bg: #fff1f3; --wrong-text: #842735; --wrong-line: #bd6b73;
+  --hint-bg: #fff2dd; --hint-text: #664518;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf1ff; --muted: #aebbd7; --line: #36435b; --blue: #4662c7; --blue-deep: #b9c9ff;
+  --canvas: #111725; --paper: #1b2435; --ring: #a5b6ff;
+  --surface-tint: #263353; --surface-hover: #2c3a5b; --surface-disabled: #263048;
+  --tint-text: #e1e9ff; --strong-accent: #c4d2ff; --mark: #415386;
+  --interactive-line: #51617b; --selected-line: #a0b2ff; --progress-fill: #91a5ff;
+  --correct-bg: #19392f; --correct-text: #aaf0ce; --correct-line: #62bb95;
+  --wrong-bg: #3c2631; --wrong-text: #ffb9c3; --wrong-line: #bc7181;
+  --hint-bg: #3b3024; --hint-text: #ffdfa4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+.wrap { width: min(1056px, calc(100% - 48px)); margin-inline: auto; }
+header { background: var(--canvas); }
+.topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 11px; background: none; border: 0; color: var(--ink); padding: 0; text-align: left; min-height: 44px; }
+.brand-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #233781; color: #fff; font: bold 1.15rem Georgia, serif; }
+.brand-name { font-weight: 780; letter-spacing: -.025em; }
+.tabs { display: flex; align-items: center; gap: 4px; }
+.tab { min-height: 44px; padding: 7px 14px; border: 0; color: var(--muted); background: transparent; border-radius: 10px; font-size: .9rem; font-weight: 680; }
+.tab[aria-current="page"], .theme-toggle:hover { color: var(--strong-accent); background: var(--surface-hover); }
+.theme-toggle { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-width: 44px; margin-inline-start: 4px; padding-block: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.theme-icon { display: inline-block; font-size: 1.25rem; line-height: 1; }
+main { padding-bottom: 34px; }
+.hero { position: relative; overflow: hidden; border-radius: 26px; background: #233781; color: white; padding: 38px 44px 40px; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); align-items: center; gap: 30px; }
+.hero:before { content: ""; z-index: -1; position: absolute; inset: 0 0 0 45%; opacity: .43; background: radial-gradient(ellipse at 86% 30%, #637ffd 0%, transparent 68%); }
+.eyebrow { font-size: .82rem; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+.hero .eyebrow { color: var(--mint); }
+h1, .serif { font: 700 clamp(2.15rem, 5vw, 4.65rem)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+.hero h1 { margin-top: 11px; }
+.hero p { color: #edf0ff; max-width: 440px; margin-top: 13px; font-size: 1.02rem; }
+.hero .btn { margin-top: 22px; background: var(--mint); color: #15362d; border: 0; }
+.hero .btn:hover { background: #d0ffe5; }
+.hero-example { padding: 23px 24px; border: 1px solid #7789d3; border-radius: 20px; background: #263a8b; }
+.hero-example .example-label { color: #d8e0ff; font-size: .85rem; font-weight: 680; }
+.hero-example .example-text { display: block; font: bold clamp(1.05rem,2.4vw,1.52rem)/1.3 Georgia, serif; margin-top: 9px; }
+.hero-example hr { border: 0; border-top: 1px solid #667ac7; margin-block: 14px; }
+.hero-example b { color: var(--mint); }
+.progress-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin-top: 18px; padding: 15px 20px; display: grid; grid-template-columns: auto minmax(70px,1fr) auto; gap: 15px; align-items: center; }
+.progress-card strong { font-size: .92rem; }
+progress { appearance: none; border: 0; display: block; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-hover); }
+progress::-webkit-progress-bar { background: var(--surface-hover); border-radius: 99px; }
+progress::-webkit-progress-value { background: var(--progress-fill); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--progress-fill); border-radius: 99px; }
+.counter { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 28px 0 12px; }
+.section-head h2 { font-size: 1.36rem; letter-spacing: -.025em; }
+.section-head p { font-size: .88rem; color: var(--muted); }
+.modules { display: grid; gap: 9px; }
+.module { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 19px; color: var(--ink); }
+.module:hover, .option:not(:has(input:disabled)):hover { border-color: var(--selected-line); }
+.module-num { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; font-weight: 800; color: var(--strong-accent); background: var(--surface-tint); }
+.module.done .module-num { background: var(--correct-bg); color: var(--correct-text); }
+.module-info { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.module-title { font-weight: 760; line-height: 1.25; }
+.module-info small { color: var(--muted); font-size: .85rem; }
+.module-status { color: var(--blue-deep); font-size: .85rem; font-weight: 680; }
+.btn { min-height: 50px; border-radius: 12px; border: 1px solid var(--line); padding: 10px 20px; color: var(--ink); background: var(--paper); font-weight: 740; text-align: center; }
+.btn:hover { background: var(--surface-tint); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: white; }
+.btn.primary:hover { filter: brightness(1.12); }
+.btn.primary:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--muted); }
+.text-btn { min-height: 44px; border: 0; border-radius: 9px; background: transparent; padding: 7px 9px; color: var(--blue-deep); font-weight: 680; text-align: left; }
+.text-btn:hover { background: var(--surface-hover); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; padding: 0 0 16px; }
+footer .text-btn { font-size: .88rem; }
+.narrow { width: min(100%, 680px); margin-inline: auto; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 27px; }
+.panel h1 { line-height: 1.08; font-size: clamp(2rem,4.2vw,3rem); }
+.panel .lead { margin-top: 10px; color: var(--muted); }
+.action-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+.rules { display: grid; gap: 8px; margin-top: 19px; }
+.rule { padding: 12px 15px; border-radius: 12px; background: var(--surface-tint); }
+.rule h3 { font-size: 1rem; margin-bottom: 3px; }
+.rule p { color: var(--tint-text); }
+.crumb { color: var(--muted); font-size: .86rem; font-weight: 700; margin-bottom: 6px; }
+.quiz { padding-top: 6px; }
+.quiz-meta { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
+.quiz-meta span:first-child { font-weight: 700; }
+.quiz-meta span:last-child { white-space: nowrap; }
+.quiz > progress { margin-bottom: 13px; }
+.question h1 { font: 760 clamp(1.17rem, 3.2vw, 1.5rem)/1.26 system-ui, sans-serif; letter-spacing: -.025em; }
+.phrase { margin: 13px 0; background: var(--surface-tint); color: var(--tint-text); border-radius: 13px; padding: 13px 15px; font-weight: 690; font-size: clamp(1rem, 2.8vw, 1.24rem); overflow-wrap: anywhere; }
+.phrase mark { color: var(--tint-text); background: var(--mark); border-radius: 4px; padding-inline: 3px; }
+.interaction-guide { margin: 7px 0 11px; color: var(--muted); font-size: .88rem; }
+.options { display: grid; gap: 8px; }
+.options.short { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.choice-group { display: flex; flex-wrap: wrap; gap: 7px; }
+.choice-group .option { width: auto; max-width: 100%; }
+.choice-group .option span { overflow-wrap: normal; }
+.stage { margin: 0; min-width: 0; border: 0; padding: 0; }
+.stage legend { padding: 0; margin-bottom: 5px; font-size: .9rem; font-weight: 720; color: var(--muted); }
+.stage + .stage { margin-top: 10px; }
+.word-options { padding: 10px; background: var(--surface-tint); border-radius: 12px; }
+.word-options .option { padding-inline: 9px; font-weight: 680; }
+.word-options .option.checked { box-shadow: inset 0 0 0 1px var(--selected-line); }
+.word-options .option.good, .word-options .option.bad { box-shadow: none; }
+.option input.sr-choice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.option { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 49px; padding: 10px 12px; border: 1px solid var(--interactive-line); border-radius: 12px; text-align: left; color: var(--ink); background: var(--paper); line-height: 1.3; cursor: pointer; touch-action: manipulation; }
+.option input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; accent-color: var(--blue); }
+.option span { min-width: 0; overflow-wrap: anywhere; }
+.option.checked { border-color: var(--selected-line); background: var(--surface-tint); }
+.option.good { border-color: var(--correct-line); background: var(--correct-bg); color: var(--correct-text); }
+.option.bad { border-color: var(--wrong-line); background: var(--wrong-bg); color: var(--wrong-text); }
+.option:has(input:disabled) { cursor: default; }
+.option:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
+.option input:focus-visible { outline: 0; }
+.tip-button { margin-top: 4px; }
+.feedback { border-radius: 12px; margin-top: 12px; padding: 11px 13px; background: var(--surface-tint); color: var(--tint-text); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.verdict { border: 1px solid; margin: 0 0 12px; }
+.verdict strong { display: flex; align-items: baseline; gap: 8px; font-size: 1.13rem; }
+.verdict strong:last-child { margin-bottom: 0; }
+.feedback.good { background: var(--correct-bg); color: var(--correct-text); border-color: var(--correct-line); }
+.feedback.bad { background: var(--wrong-bg); color: var(--wrong-text); border-color: var(--wrong-line); }
+.feedback.warn { background: var(--hint-bg); color: var(--hint-text); }
+.dock { display: flex; gap: 9px; margin-top: 15px; }
+.dock .primary { flex: 1; }
+.score-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 18px; }
+.score { background: var(--surface-tint); padding: 11px; border-radius: 12px; }
+.score b { display: block; color: var(--strong-accent); font-size: clamp(1.2rem,4vw,1.75rem); line-height: 1.2; }
+.score span { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+.report-list { list-style: none; margin: 17px 0 0; padding: 0; }
+.report-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.review { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.review summary { cursor: pointer; font-weight: 690; min-height: 32px; }
+.review p + p { margin-top: 6px; }
+dialog { width: min(calc(100% - 24px), 610px); max-height: 85dvh; padding: 22px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: #141d3b88; }
+.dialog-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.dialog-head h2 { min-width: 0; font-size: 1.3rem; line-height: 1.25; overflow-wrap: anywhere; }
+.dialog-head button { padding-inline: 6px; }
+dialog p { margin-top: 8px; }
+.report-field { display: grid; gap: 4px; margin-block: 12px; font-size: .9rem; font-weight: 680; }
+.report-input, .report-text { width: 100%; min-width: 0; border: 1px solid var(--interactive-line); border-radius: 10px; padding: 9px 10px; font-size: 1rem; color: var(--ink); background: var(--paper); }
+.report-input { min-height: 44px; font-weight: 500; }
+.report-text { display: block; min-height: 96px; max-height: 25dvh; resize: vertical; background: var(--surface-tint); }
+.report-status { color: var(--muted); font-size: .86rem; }
+.report-status:empty { display: none; }
+.skip { position: absolute; transform: translateY(-130%); }
+.skip:focus { position: fixed; top: 3px; left: 3px; transform: none; z-index: 4; color: var(--ink); background: var(--paper); padding: 8px; }
+#storage-warning { margin-bottom: 8px; }
+@media (max-width: 650px) {
+  .wrap { width: calc(100% - 24px); }
+  .topbar { min-height: 61px; gap: 6px; }
+  .brand { gap: 7px; }
+  .brand-icon { width: 34px; height: 34px; border-radius: 9px; font-size: 1rem; }
+  .brand-name { font-size: .94rem; }
+  .tabs { gap: 1px; }
+  .tab { font-size: .84rem; padding-inline: 8px; }
+  .hero { display: block; padding: 25px 20px 24px; border-radius: 19px; }
+  .hero h1 { margin-top: 8px; }
+  .hero p { margin-top: 9px; font-size: .94rem; }
+  .hero .btn { margin-top: 15px; width: 100%; }
+  .hero-example { display: none; }
+  .progress-card { margin-top: 12px; padding: 12px; grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .progress-card progress { grid-row: 2; grid-column: 1 / -1; }
+  .section-head { margin: 19px 0 8px; }
+  .module { padding: 12px; gap: 10px; border-radius: 13px; }
+  .module-num { flex-basis: 34px; width: 34px; height: 36px; border-radius: 10px; }
+  .module-info small { font-size: .8rem; }
+  .module-status { font-size: .8rem; }
+  .panel { padding: 15px; border-radius: 16px; }
+  .question { padding: 14px 12px 11px; }
+  .quiz-meta { font-size: .81rem; }
+  .quiz { padding-top: 0; }
+  .dock { position: fixed; inset: auto 0 0; z-index: 2; background: var(--canvas); border-top: 1px solid var(--line); margin: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
+  body.in-quiz main { padding-bottom: calc(83px + env(safe-area-inset-bottom)); }
+  .action-row > .btn { flex: 1 1 auto; }
+  dialog:has(.teacher-report) { padding: 14px; max-height: 90dvh; }
+  dialog:has(.teacher-report) h2 { font-size: 1.15rem; }
+}
+@media (max-width: 400px) {
+  .brand-name { display: none; }
+}
+@media (max-width: 355px) {
+  .wrap { width: calc(100% - 18px); }
+  .module-status { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">К заданиям</a>
+<header><div class="wrap topbar">
+<button class="brand" type="button" data-action="home" aria-label="Н и НН в прилагательных, главная"><span class="brand-icon" aria-hidden="true">Аа</span><span class="brand-name">Русский язык</span></button>
+<nav class="tabs" aria-label="Навигация">
+<button class="tab" type="button" data-action="home" id="nav-home">Темы</button>
+<button class="tab" type="button" data-action="report" id="nav-report">Результаты</button>
+<button class="tab theme-toggle" type="button" data-action="theme" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"><span class="theme-icon" aria-hidden="true">☾</span>Тема</button>
+</nav>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer id="footer" class="wrap">
+<button class="text-btn" type="button" data-action="offline" title="Открывается в браузере">Скачать HTML для занятий офлайн</button>
+<button class="text-btn" type="button" data-action="reset">Сбросить прогресс</button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button class="text-btn" value="cancel">Закрыть</button></form></div>
+<div id="dialog-content"></div>
+</dialog>
+<noscript><p class="wrap">Чтобы решать задания, включи JavaScript в браузере.</p></noscript>
+<script>
+const letters = ['Н','НН'];
+const source = ['От существительного','От глагола'];
+const rank = ['Качественное','Относительное','Притяжательное'];
+const gender = ['Мужской','Женский','Средний'];
+const number = ['Единственное','Множественное'];
+const sint = ['Определение','Сказуемое','Дополнение'];
+const askSource = 'Назови производящее слово. Оно называет предмет или действие?';
+const askNoun = 'Найди производящее существительное. Проверь суффикс, границу основы и список исключений.';
+const askShort = 'Определи, перед тобой качество или результат действия. Для прилагательного восстанови полную форму.';
+const askVerb = 'Проверь вид, приставку, суффикс и слова, которые поясняют само действие.';
+const pick = (prompt,phrase,options,answer,hint,explain) => ({prompt,phrase,options,correct:[answer],hint,explain});
+const many = (prompt,phrase,options,correct,hint,explain) => ({prompt,phrase,options,correct,hint,explain,multiple:true});
+const words = (prompt,phrase,correct,hint,explain) => ({...many(prompt,phrase,phrase.split(' '),correct,hint,explain),mode:'words'});
+const writeN = (phrase,answer,hint,explain) => pick('Выбери Н или НН',phrase,letters,answer,hint,explain);
+const from = (phrase,answer,explain) => pick('От какой части речи образовано выделенное слово?',phrase,source,answer,askSource,explain);
+function chain(prompt,phrase,groups,hint,explain) {
+  const options = [];
+  const correct = [];
+  const fields = groups.map(([label,choices,answer])=>{
+    const start = options.length;
+    correct.push(start+answer);
+    options.push(...choices);
+    return {label,indices:choices.map((_,i)=>start+i)};
+  });
+  return {prompt,phrase,options,correct,hint,explain,mode:'chain',fields};
+}
+const blocks = [
+  {
+    id:'morph',title:'Повторение. Морфологические признаки',shortTitle:'Морфология',time:'9–12 мин',
+    subtitle:'Повтори признаки существительного и прилагательного, затем разбери «зимнему» и «лисьи» по шагам.',
+    rules:[
+      ['Существительное','Начальная форма обычно стоит в именительном падеже единственного числа. Постоянные признаки: собственное или нарицательное, одушевлённое или неодушевлённое, род и склонение (если определяются). По предложению определяй число, падеж и синтаксическую роль.'],
+      ['Согласование','Поставь вопрос от существительного к прилагательному: к лесу (какому?) зимнему. У полного прилагательного совпадают с существительным число, падеж, а в единственном числе ещё и род. У существительного во множественном числе род можно узнать по начальной форме.'],
+      ['Разбор прилагательного','Назови часть речи, общее значение и вопрос. Укажи начальную форму (И. п., м. р., ед. ч., без степени сравнения), разряд и признаки в предложении. Качественные — признак может проявляться в разной степени, относительные — связь с материалом, временем, местом и т. п., притяжательные — принадлежность. В конце укажи синтаксическую роль.'],
+      ['Особые формы','У краткого прилагательного есть число и в ед. ч. род, падежа нет. У простой сравнительной формы не определяются род, число и падеж, а также полная или краткая форма. В составной форме изменяемое прилагательное может согласовываться с существительным.']
+    ],
+    questions:[
+      chain('Назови постоянные признаки существительного','У |берёзы| лежал снег.',[
+        ['Начальная форма',['берёзка','берёза','берёзы'],1],['Род',gender,1],['Склонение',['1-е','2-е','3-е'],0]
+      ],'Верни слово к вопросу «что?», затем проверь род и окончание.','Берёза — нарицательное, неодушевлённое, женского рода, 1-го склонения.'),
+      chain('Разбери существительное в предложении','За кормушкой наблюдали |ребята|.',[
+        ['Что называет?',['Одушевлённый предмет','Неодушевлённый предмет'],0],['Число',number,1],['Падеж',['И. п.','В. п.','Т. п.'],0]
+      ],'Кто наблюдал? Слово обозначает людей.','Ребята — одушевлённое нарицательное существительное. Здесь множественное число и именительный падеж (кто наблюдал?).'),
+      words('Найди существительное, от которого зависит «узкой»','Мы шли по узкой тропинке к реке.',[4],'Тропинка какая? Река какая? Проверь, что описано в предложении.','По тропинке (по какой?) узкой. Прилагательное согласуется со словом «тропинке», а не «реке».'),
+      chain('Определи число и падеж прилагательного','Мы стояли у |высоких| берёз.',[
+        ['Число',number,1],['Падеж',['И. п.','Р. п.','Д. п.'],1],['Род',['Женский','Мужской','Не определяется'],2]
+      ],'Стояли у чего? У берёз. У прилагательного во множественном числе род не определяют.','У высоких берёз — множественное число, родительный падеж. У слова «высоких» род не определяется.'),
+      chain('Разбор «зимнему». Начни с вопроса и разряда','Мы подошли к |зимнему| лесу.',[
+        ['Часть речи и вопрос',['Прилагательное, какому?','Существительное, чему?'],0],
+        ['Начальная форма',['зимнее','зимний','зимнему'],1],['Разряд',rank,1]
+      ],'«Зимнему» обозначает признак леса по времени года.','Зимнему — прилагательное, обозначает признак предмета. К лесу (какому?) зимнему. Начальная форма — зимний, разряд — относительное.'),
+      chain('Разбор «зимнему». Заверши разбор','Мы подошли к |зимнему| лесу.',[
+        ['Род и число',['М. р., ед. ч.','Ср. р., ед. ч.','Мн. ч., без рода'],0],['Падеж',['Р. п.','Д. п.','П. п.'],1],['Роль в предложении',sint,0]
+      ],'Посмотри на форму слова «лесу» и на то, что поясняет прилагательное.','Зимнему — мужской род, единственное число, дательный падеж. В предложении выступает определением.'),
+      chain('Разбор «лисьи». Начни с вопроса и разряда','На снегу виднелись |лисьи| следы.',[
+        ['Часть речи и вопрос',['Существительное, что?','Прилагательное, чьи?'],1],
+        ['Начальная форма',['лисий','лиса','лисьи'],0],['Разряд',rank,2]
+      ],'Чьи следы? Ответ показывает принадлежность.','Лисьи — прилагательное, обозначает признак предмета по принадлежности. Следы (чьи?) лисьи. Начальная форма — лисий, разряд — притяжательное.'),
+      chain('Разбор «лисьи». Заверши разбор','На снегу виднелись |лисьи| следы.',[
+        ['Число и род',['Мн. ч., без рода','М. р., ед. ч.','Ж. р., ед. ч.'],0],['Падеж',['И. п.','В. п.','Р. п.'],0],['Роль в предложении',sint,0]
+      ],'Что виднелось? Следы. Проверь падеж существительного.','Лисьи — множественное число, именительный падеж, род не определяется. В предложении выступает определением.'),
+      chain('Определи признаки краткого прилагательного','Ночь |тиха|.',[
+        ['Форма',['Полная','Краткая'],1],['Падеж',['И. п.','Не определяется'],1],['Роль в предложении',sint,1]
+      ],'Восстанови полную форму «тихая». Что говорится о ночи?','Тиха — качественное прилагательное в краткой форме, женский род, единственное число. Падежа нет. В предложении это именная часть сказуемого.'),
+      pick('Какие признаки можно определить у выделенной формы?','Этот цветок |выше|.',['Мужской род и единственное число','Мужской род и именительный падеж','Простая сравнительная степень'],2,'Сравни: высокий — выше. Форма «выше» не изменяется.','Выше — простая сравнительная степень качественного прилагательного высокий. Род, число, падеж, полная и краткая формы здесь не определяются.'),
+      pick('Определи разряд прилагательного','|Смелый| поступок',['Качественное','Относительное','Притяжательное'],0,'Сравни: смелый — смелее — очень смелый.','Смелый — качественное прилагательное. «Смелый» — положительная степень. Можно образовать сравнительную степень «смелее».')
+    ]
+  },
+  {
+    id:'source',title:'От какого слова образована форма?',shortTitle:'Производящее слово',time:'4–5 мин',
+    subtitle:'Различи образования от существительного и от глагола. От этого зависит выбор правила.',
+    rules:[
+      ['Первый шаг','Кожаный — из кожи, образовано от существительного «кожа». Жареный — от действия «жарить». К полным прилагательным и причастиям можно задать вопрос «какой?». Для выбора правила нужен источник образования.']
+    ],
+    questions:[
+      from('|Кожаный| ремень',0,'Кожаный ← кожа, существительное. Прилагательное обозначает материал.'),
+      from('|Сушёные| яблоки',1,'Сушёные ← сушить, глагол. Отглагольное прилагательное.'),
+      from('|Осенний| дождь',0,'Осенний ← осень, существительное. Признак связан со временем года.'),
+      pick('Найди производящее слово','|Окрашенная| скамейка',['окраска','окрасить','красный'],1,'Что сделали со скамейкой? Восстанови глагол с приставкой.','Скамейку окрасили. Окрашенная образовано от окрасить.'),
+      many('Отметь прилагательные, образованные от существительных','Выбери два слова.',['глиняный','крашеный','песчаный','закрытый'],[0,2],askSource,'Глиняный ← глина, песчаный ← песок. Крашеный и закрытый образованы от глаголов.'),
+      pick('Как начать проверку Н и НН?','И «серебряный», и «выкрашенный» отвечают на вопрос «какой?».',['Найти производящее слово','Определить падеж','По вопросу «какой?» выбрать -ан-, -ян-, -ин-'],0,askSource,'Серебряный ← серебро, выкрашенный ← выкрасить. Вопрос одинаковый, правила разные. Сначала определяем производящее слово.')
+    ]
+  },
+  {
+    id:'single',title:'Одна Н и три исключения',shortTitle:'Суффиксы с Н и исключения',time:'5–7 мин',
+    subtitle:'Отработай -ан-, -ян-, -ин-, исключения с НН и слова с Н в корне.',
+    rules:[
+      ['Одна Н','В суффиксах -ан-, -ян-, -ин- пишется одна Н: кожа → кожаный, серебро → серебряный, лебедь → лебединый.'],
+      ['Исключения','Стеклянный, оловянный, деревянный пишутся с НН. В словах юный, румяный, пряный одна Н находится в корне.']
+    ],
+    questions:[
+      writeN('кожа → кожа…ый ремень',0,askNoun,'Кожаный — суффикс -ан-, одна Н.'),
+      writeN('серебро → серебря…ое кольцо',0,askNoun,'Серебряное — суффикс -ян-, одна Н.'),
+      writeN('лебедь → лебеди…ая шея',0,askNoun,'Лебединая — суффикс -ин-, одна Н.'),
+      pick('Выбери суффикс','глина → глиняный',['-ан-','-ян-','-ин-'],1,'Отдели основу «глин-» и окончание «-ый».','Глин-ян-ый: суффикс -ян- пишется с одной Н.'),
+      writeN('стекля…ая ваза',1,'Вспомни три исключения.','Стеклянная — исключение, пишем НН.'),
+      writeN('деревя…ый стол',1,'Вспомни три исключения.','Деревянный — исключение, пишем НН.'),
+      writeN('оловя…ый солдатик',1,'Вспомни три исключения.','Оловянный — исключение, пишем НН.'),
+      many('Выбери слова, где единственная Н входит в корень','Во всех словах показана полная форма.',['пряный','серебряный','румяный','юный'],[0,2,3],'Ищи слова, где Н не входит в суффиксы -ан-, -ян-, -ин-.','В словах пряный, румяный, юный Н находится в корне. В слове серебряный она входит в суффикс -ян-.')
+    ]
+  },
+  {
+    id:'double',title:'Две Н в суффиксе и на границе морфем',shortTitle:'НН и «ветреный»',time:'6–8 мин',
+    subtitle:'Различи -енн-, -онн- и сочетание основы на Н с суффиксом -н-. Запомни пару «ветреный — безветренный».',
+    rules:[
+      ['Две модели','В -енн- и -онн- обе Н входят в суффикс: клюкв-енн-ый, традици-онн-ый. Если основа существительного заканчивается на Н и добавляется -н-, получается НН на стыке: туман-н-ый, карман-н-ый.'],
+      ['Ветреный — безветренный','Ветреный день — одна Н. Безветренное утро — НН. В отдельном слове «ветряной» пишется -ян-: ветряная мельница.']
+    ],
+    questions:[
+      writeN('клюкве…ый морс',1,askNoun,'Клюквенный: клюкв- + -енн-. Две Н входят в суффикс.'),
+      writeN('традицио…ый праздник',1,askNoun,'Традиционный: -онн-, две Н.'),
+      writeN('карма…ый фонарь',1,askNoun,'Карман-н-ый: одна Н в основе «карман-», другая — в суффиксе -н-.'),
+      chain('Выбери основу, суффикс и написание','дли…ая дорожка',[
+        ['Производящее слово',['длина','длинный','длиннее'],0],['Суффикс',['-н-','-енн-','-ин-'],0],['Написание',letters,1]
+      ],'Отдели окончание -а у слова «длина». На какую букву заканчивается основа?','Длина → длин-н-ая. Первая Н в основе, вторая — в суффиксе -н-.'),
+      many('Где обе Н находятся внутри одного суффикса?','Выбери все подходящие слова.',['туманный','клюквенный','традиционный','карманный'],[1,2],askNoun,'Клюкв-енн-ый и традици-онн-ый. В туман-н-ый и карман-н-ый НН стоит на стыке.'),
+      writeN('ветре…ый вечер',0,'Вспомни пару «ветреный — безветренный».','Ветреный — исключение с одной Н.'),
+      writeN('безветре…ое утро',1,'Вспомни пару «ветреный — безветренный».','Безветренное — две Н.'),
+      writeN('ветря…ая мельница',0,'Проверь суффикс в слове «ветряная».','Ветряная — суффикс -ян- с одной Н.')
+    ]
+  },
+  {
+    id:'short',title:'Н и НН в кратких прилагательных',shortTitle:'Краткие прилагательные',time:'5–6 мин',
+    subtitle:'Восстанови полную форму и проверь, сколько Н нужно в краткой.',
+    rules:[
+      ['Женский, средний род и множественное число','В рассматриваемых кратких прилагательных сохраняем написание полной формы: ценный → ценна, ценно, ценны; румяный → румяна, румяно, румяны.'],
+      ['Мужской род','Проверяем, как образуется краткая форма. Например, ценный → ценен, пустынный → пустынен. В этих формах две Н не стоят подряд.']
+    ],
+    questions:[
+      pick('Образуй краткую форму','Румяные щёки → щёки …',['румяны','румянны','румяна'],0,askShort,'Щёки румяны. Множественное число. В полной форме «румяные» одна Н.'),
+      writeN('Ночью улица пусты…а.',1,askShort,'Улица пустынна. Полная форма «пустынная» пишется с НН. В женском роде НН сохраняется.'),
+      writeN('Эти сведения це…ы.',1,askShort,'Сведения ценны. Множественное число. В полной форме «ценные» НН.'),
+      pick('Выбери краткое прилагательное среднего рода','Это замечание … . (ценное)',['ценно','цено','ценен'],0,'Замечание — средний род, единственное число.','Замечание ценно. Как и в полной форме «ценное», две Н подряд.'),
+      pick('Выбери краткую форму мужского рода','Этот подарок … . (ценный)',['ценн','ценен','ценны'],1,'Проверь, как звучит краткая форма для «подарок».','Подарок ценен. В краткой форме мужского рода Н разделены гласной е.'),
+      chain('Восстанови полную форму и проверь буквы','Обстановка торжестве…а.',[
+        ['Полная форма',['торжественная','торжествена','торжественно'],0],['Написание',letters,1]
+      ],askShort,'Торжественная → торжественна. В женском роде сохраняется НН.')
+    ]
+  },
+  {
+    id:'verb',title:'Отглагольные прилагательные и причастия',shortTitle:'Отглагольные формы',time:'7–9 мин',
+    subtitle:'Проверь вид, приставку, значение зависимых слов и краткую форму.',
+    rules:[
+      ['Полные формы','В типичных случаях одна Н — у отглагольного прилагательного от бесприставочного глагола НСВ без зависимых слов: жареная рыба. У полного причастия проверяем совершенный вид, приставку (кроме не-) и зависимые слова, поясняющие действие. НН пишется и в формах на -ованный, -ёванный, -ированный (маринованный).'],
+      ['Проверка связи','Сравни: крашеный забор у школы (у школы стоит забор) и крашенный рабочими забор (забор красили рабочие). Задай вопрос именно от действия. Слова кованый и жёваный без приставки и зависимых слов пишутся с Н.'],
+      ['Краткие формы','Комната убрана утром — действие выполнили, краткое страдательное причастие с одной Н. Улица пустынна — качество, краткое прилагательное: НН, как в полной форме «пустынная».']
+    ],
+    questions:[
+      writeN('На обед подали жаре…ую рыбу.',0,askVerb,'Жареную ← жарить, НСВ. Приставки и зависимых от прилагательного слов нет. Одна Н.'),
+      writeN('К обеду подали рыбу, жаре…ую на масле.',1,askVerb,'Рыбу жарили (на чём?) на масле. Эти слова поясняют действие. Жаренную — НН.'),
+      writeN('На блюде лежал пожаре…ый картофель.',1,askVerb,'Пожаренный ← пожарить, СВ. Полное страдательное причастие пишется с НН.'),
+      writeN('На столе стояли маринова…ые овощи.',1,'Проверь, как пишутся формы на -ованный.','Маринованные — форма на -ованный с НН.'),
+      writeN('У школы стоит некраше…ый забор.',0,askVerb,'Красить — НСВ, зависимых от формы слов нет. Не- само по себе не даёт НН. Некрашеный — одна Н.'),
+      writeN('У двери висел кова…ый замок.',0,'Вспомни исключения и проверь, есть ли зависимые от формы слова.','Кованый без приставки и зависимых слов пишется с одной Н.'),
+      words('Выдели слово, которое поясняет действие «красили»','Вчера мы заметили забор, крашенный рабочими.',[5],'Крашенный кем? «Вчера» относится к тому, когда мы заметили забор.','Крашенный (кем?) рабочими. Эта зависимость объясняет НН.'),
+      chain('Назови форму и выбери написание','Комната убра…а утром.',[
+        ['Форма',['Краткое прилагательное','Краткое причастие'],1],['Написание',letters,0]
+      ],askShort,'Комнату убрали. Убрана — краткое страдательное причастие с одной Н.'),
+      pick('Выбери пару, где обе формы написаны верно','Сравни качество и результат действия.',['улица пустынна, площадь убрана','улица пустына, площадь убрана','улица пустынна, площадь убранна'],0,askShort,'Пустынна — краткое прилагательное от «пустынная», НН. Убрана — краткое причастие, Н.')
+    ]
+  },
+  {
+    id:'mix',title:'Самопроверка. Выбери правило',shortTitle:'Самопроверка',time:'6–8 мин',
+    subtitle:'Смешанные задания на Н и НН. После сдачи откроются результат и объяснения.',rules:[],
+    questions:[
+      chain('Проверь производящее слово и написание','На деревя…ом столе стоял кувшин.',[
+        ['Производящее слово',['дерево','дрова','деревянный'],0],['Написание',letters,1]
+      ],askNoun,'Деревянном ← дерево. Деревянный — исключение, пишется НН.'),
+      writeN('На столе стоял глиня…ый кувшин.',0,askNoun,'Глиняный ← глина. Суффикс -ян- пишется с одной Н.'),
+      writeN('В осе…ем лесу пахло грибами.',1,askNoun,'Осеннем ← осень. Основу «осен-» соединяем с суффиксом -н-.'),
+      writeN('К ужину подали жаре…ые грибы.',0,askVerb,'Жареные ← жарить, НСВ. Приставки и зависимых при форме слов нет. Одна Н.'),
+      chain('Определи происхождение и вставь Н или НН','выкраше…ая дверь',[
+        ['Происхождение',source,1],['Написание',letters,1]
+      ],askSource,'Выкрашенная ← выкрасить, СВ. Это полное страдательное причастие, две Н.'),
+      pick('Выбери верное объяснение','Кольцо серебря…ое.',['Н: серебряное ← серебро, суффикс -ян-','НН: основа слова «серебро» оканчивается на Н','НН: серебряный — исключение'],0,askNoun,'Серебряное ← серебро. Суффикс -ян-, одна Н.'),
+      many('Отметь все формы, где пишется НН','Коснись подходящих вариантов.',['пусты…ая улица','ветре…ый вечер','срубле…ое дерево','комната убра…а'],[0,2],askShort,'Пустынная ← пустыня: пустын-н-ая. Срубленное — полное причастие от срубить. Ветреный — исключение с Н. Убрана — краткое причастие с Н.'),
+      pick('Где зависимые слова объясняют написание НН?','Проверь, что поясняют зависимые слова.',['крашеный забор у школы','забор, крашенный мастером','забор с узором'],1,'Задай вопрос «красили кем?».','Крашенный (кем?) мастером. Слово «мастером» поясняет действие. В первом примере «у школы» указывает, где стоит забор.')
+    ]
+  }
+];
+blocks.forEach(block=>block.questions.forEach((item,index)=>{item.id=block.id+'-'+index;}));
+</script>
+<script>
+const key = 'russian-adjective-n-nn-progress-v1';
+const items = blocks.flatMap(block => block.questions);
+const known = new Map(items.map(item => [item.id, item]));
+const byId = new Map(blocks.map(block => [block.id, block]));
+const mix = byId.get('mix');
+const practiceBlocks = blocks.filter(block => block !== mix);
+const practiceItems = practiceBlocks.flatMap(block => block.questions);
+const app = document.querySelector('#app');
+const dialog = document.querySelector('#dialog');
+const footer = document.querySelector('#footer');
+const pageSource = '<!doctype html>\n' + document.documentElement.outerHTML;
+const live = document.createElement('div');
+live.setAttribute('aria-live', 'polite');
+Object.assign(live.style, {position:'absolute', width:'1px', height:'1px', overflow:'hidden', clipPath:'inset(50%)'});
+document.body.append(live);
+
+const empty = () => ({answers:{}, cursors:{}, last:'', submitted:false, retry:null, student:{name:''}});
+let state = empty();
+let storageError = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || 'null');
+  if (saved?.answers && saved?.cursors) {
+    const name = typeof saved.student?.name === 'string' ? saved.student.name : '';
+    state = {...state, ...saved, student:{name}};
+  }
+} catch { storageError = true; }
+
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch { storageError = true; }
+}
+const escape = (value) => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const phraseHtml = (value) => escape(value).replace(/\|([^|]+)\|/g, '<mark>$1</mark>');
+const button = (label, action, cls='btn', extra='') => `<button type="button" class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
+const progress = (value, max, label) => `<progress value="${value}" max="${max}" aria-label="${label}"></progress>`;
+const detail = (block) => `${block.questions.length} заданий · ${block.time}`;
+const isDone = (item) => Boolean(state.answers[item.id]?.done && (!item.id.startsWith('mix-') || state.submitted));
+const errorItems = () => items.filter(item => isDone(item) && state.answers[item.id].errors > 0);
+const completed = (questions) => questions.filter(isDone).length;
+const correctCount = (questions) => questions.filter(item => isDone(item) && state.answers[item.id].correct).length;
+const independent = (questions) => questions.filter(item => isDone(item) && state.answers[item.id].correct && !state.answers[item.id].errors && !state.answers[item.id].hint && !state.answers[item.id].usedRule).length;
+const activeBlock = () => {
+  const preferred = byId.get(state.last);
+  if (preferred && completed(preferred.questions) < preferred.questions.length) return preferred;
+  return blocks.find(block => completed(block.questions) < block.questions.length);
+};
+const rules = (block) => `<div class="rules">${block.rules.map(([title,text]) => `<section class="rule"><h3>${escape(title)}</h3><p>${escape(text)}</p></section>`).join('')}</div>`;
+const title = (text) => `<h1 id="page-title" tabindex="-1">${escape(text)}</h1>`;
+const hasDraft = (block) => block.questions.some(item => state.answers[item.id]?.selected?.length);
+const teacherReportButton = (primary=false) => button('Отчёт для преподавателя','teacher-report',primary?'btn primary':'btn');
+let view;
+
+function readRoute() {
+  const [page, id] = location.hash.slice(1).split('/');
+  if (page === 'resultaty') return {page:'report'};
+  if (page === 'povtor' && state.retry?.ids.length) return {page:'retry'};
+  if (page === 'otvety' && byId.has(id)) return {page:'summary', block:byId.get(id)};
+  if (byId.has(id) && (page === 'tema' || page === 'zadaniya')) return {page:page === 'tema' ? 'topic' : 'quiz', block:byId.get(id)};
+  return {page:'home'};
+}
+
+function go(route) {
+  if (location.hash === '#' + route || (!location.hash && route === 'temy')) render(true);
+  else location.hash = route;
+}
+
+function home() {
+  const next = activeBlock();
+  const total = completed(items);
+  const started = total > 0 || blocks.some(hasDraft);
+  const start = next
+    ? button(started ? 'Продолжить тренировку' : 'Начать с повторения', started ? 'continue' : 'topic', 'btn', `data-id="${next.id}"`)
+    : button('Открыть результаты', 'report');
+  return `<section class="hero"><div><div class="eyebrow">Урок 5 · тренажёр</div>${title('Н и НН в прилагательных')}
+    <p>Повтори морфологические признаки и согласование. Затем найди производящее слово и выбери правило Н или НН.</p>${start}</div>
+    <div class="hero-example"><div class="example-label">От производящего слова к написанию</div><span class="example-text">глина → глиня<b>н</b>ый</span><hr><span class="example-text">туман → тума<b>нн</b>ый</span></div></section>
+    <section class="progress-card" aria-label="Общий прогресс"><strong>Твой прогресс</strong>${progress(total, items.length, 'Общий прогресс')}<span class="counter">${total} из ${items.length}</span></section>
+    <div class="section-head"><h2>Темы</h2><p>${blocks.length} блоков</p></div>
+    <div class="modules">${blocks.map((block, index) => {
+      const done = completed(block.questions);
+      const full = done === block.questions.length;
+      return `<button type="button" class="module ${full?'done':''}" data-action="topic" data-id="${block.id}">
+        <span class="module-num" aria-hidden="true">${full?'✓':index+1}</span><span class="module-info"><span class="module-title">${escape(block.title)}</span><small>${detail(block)}</small></span>
+        ${done? `<span class="module-status">${done}/${block.questions.length}</span>` : ''}</button>`;
+    }).join('')}</div>`;
+}
+
+function topic(block) {
+  const done = completed(block.questions);
+  const full = done === block.questions.length;
+  const content = block.rules.length ? rules(block) : `<div class="feedback">Выполни все задания и нажми «Сдать». Тогда увидишь общий результат и объяснения.</div>`;
+  return `<section class="narrow panel"><p class="crumb">${detail(block)}</p>${title(block.title)}
+    <p class="lead">${escape(block.subtitle)}</p>${content}
+    <div class="action-row">${button(full ? 'Открыть разбор' : done || hasDraft(block) ? 'Продолжить' : 'Начать задания', full?'summary':'start','btn primary',`data-id="${block.id}"`)}</div></section>`;
+}
+
+function retryQuestions() {
+  return state.retry.ids.map(id => known.get(id)).filter(Boolean);
+}
+function quizContext() {
+  const repeat = view.page === 'retry';
+  const block = view.block;
+  const questions = repeat ? retryQuestions() : block.questions;
+  const isMix = !repeat && block === mix;
+  const records = repeat ? state.retry.answers : state.answers;
+  const first = questions.findIndex(item => !records[item.id]?.done);
+  const savedIndex = repeat ? state.retry.cursor : state.cursors[block.id];
+  const index = Math.max(0, Math.min(questions.length - 1, savedIndex ?? first));
+  const item = questions[index];
+  const record = records[item.id] ??= {selected:[], errors:0, hint:false, done:false, correct:false, tried:[]};
+  return {repeat, block, questions, isMix, records, index, item, record};
+}
+
+function optionHtml(item, record, isMix, index, name='answer', appearance='') {
+  const checked = record.selected.includes(index);
+  const good = record.done && item.correct.includes(index) && (!isMix || record.correct);
+  const bad = record.done && checked && !good && !isMix;
+  const type = item.multiple ? 'checkbox' : 'radio';
+  const compact = appearance === 'word';
+  const label = escape(item.options[index]);
+  const content = `<span>${label}${good?' <strong>✓</strong>':bad?' <strong>✗</strong>':''}</span>`;
+  return `<label class="option ${appearance} ${checked?'checked':''} ${good?'good':bad?'bad':''}">
+    <input data-response type="${type}" name="${name}" value="${index}" ${compact?'class="sr-choice"':''}
+      ${checked?'checked':''} ${record.done?'disabled':''}>
+    ${content}</label>`;
+}
+
+function optionsHtml(item, record, isMix) {
+  const option = (index,name,appearance)=>optionHtml(item,record,isMix,index,name,appearance);
+  if (item.mode === 'chain') {
+    return item.fields.map(({label,indices},group)=>`<fieldset class="stage"><legend>${escape(label)}</legend>
+      <div class="choice-group">${indices.map(index=>option(index,'answer-'+group)).join('')}</div></fieldset>`).join('');
+  }
+  if (item.mode === 'words') {
+    return `<div class="word-options choice-group" role="group" aria-labelledby="page-title">${item.options.map((_,i)=>option(i,'answer','word')).join('')}</div>`;
+  }
+  return `<div class="options ${item.options.every(value=>value.length<=6)?'short':''}" role="group" aria-labelledby="page-title">
+    ${item.options.map((_,i)=>option(i)).join('')}</div>`;
+}
+
+function verdictHtml(item, record, isMix) {
+  if (!record.done) return '';
+  const label = record.correct ? 'Верно!' : 'Неверно';
+  const symbol = record.correct ? '✓' : '✕';
+  const answer = !isMix && !record.correct ? item.correct.map(index => item.options[index]).join(' · ') : '';
+  return `<div class="feedback verdict ${record.correct?'good':'bad'}" id="feedback" tabindex="-1">
+    <strong><span aria-hidden="true">${symbol}</span>${label}</strong>
+    ${answer?`<p><b>Правильный ответ:</b> ${escape(answer)}</p>`:''}
+    ${isMix?'':`<p>${escape(item.explain)}</p>`}
+    </div>`;
+}
+
+function hintHtml(item, record, isMix) {
+  if (record.done || isMix) return '';
+  if (record.hint || record.errors) {
+    return `<div class="feedback ${record.errors?'warn':''}" id="feedback"><strong>${record.errors?'Попробуй ещё раз':'Подсказка'}</strong><p>${escape(item.hint)}</p></div>`;
+  }
+  return button('Подсказка','hint','text-btn tip-button');
+}
+
+function quiz() {
+  const {repeat, block, questions, isMix, index, item, record} = quizContext();
+  if (!repeat && (isMix ? state.submitted : completed(questions) === questions.length && state.cursors[block.id] == null)) return summary(block);
+  const atEnd = index === questions.length - 1;
+  const answerButton = record.done
+    ? button(atEnd ? (isMix?'Сдать':'К результату') : 'Дальше', 'next', 'btn primary', 'id="next-question"')
+    : button('Проверить','answer','btn primary',`id="submit-answer" ${canCheck(item, record)?'':'disabled'}`);
+  const extra = (!isMix && !repeat) ? button('Памятка','rules') : isMix && index > 0 ? button('Назад','previous') : '';
+  return `<section class="quiz narrow"><div class="quiz-meta"><span>${escape(repeat?'Работа над ошибками':block.title)}</span><span>${index+1} из ${questions.length}</span></div>
+    ${progress(index+1, questions.length,'Текущее задание')}
+    <section class="question panel">${title(item.prompt)}
+    ${item.mode === 'words' ? '<p class="interaction-guide">Коснись нужных слов.</p>' : `<p class="phrase">${phraseHtml(item.phrase)}</p>`}
+    ${verdictHtml(item, record, isMix)}
+    ${optionsHtml(item, record, isMix)}
+    ${hintHtml(item, record, isMix)}
+    </section>
+    <div class="dock" aria-label="Действия с заданием">${extra}${answerButton}</div></section>`;
+}
+
+function report() {
+  const errs = errorItems();
+  const finished = completed(items);
+  return `<section class="panel narrow">${title('Результаты')}
+    <div class="score-grid"><div class="score"><b>${finished}/${items.length}</b><span>Выполнено</span></div>
+    <div class="score"><b>${independent(items)}</b><span>С первой попытки без подсказки</span></div>
+    <div class="score"><b>${errs.length}</b><span>Заданий с ошибкой</span></div></div>
+    <div class="action-row">${teacherReportButton(true)}
+    ${errs.length?button(state.retry && !state.retry.finished ? 'Продолжить работу над ошибками' : 'Повторить задания с ошибками','retry'):''}</div>
+    <ul class="report-list">${blocks.map(block => `<li><span>${escape(block.title)}</span><button type="button" class="text-btn counter" data-action="${completed(block.questions)?'summary':'topic'}" data-id="${block.id}" aria-label="${escape(block.title)}: ${completed(block.questions)} из ${block.questions.length}">${completed(block.questions)} / ${block.questions.length}</button></li>`).join('')}</ul></section>`;
+}
+
+function reviewRow(item, record, index) {
+  const right = item.correct.map(value => item.options[value]).join(' · ');
+  const answerIndex = record.tried?.length ? record.tried : record.selected;
+  const answer = answerIndex.map(value => item.options[value]).join(' · ');
+  const outcome = record.errors ? (record.correct ? 'Исправлено' : 'Ошибка') : record.hint || record.usedRule ? 'Верно с подсказкой' : 'Верно';
+  return `<details class="review"><summary>${index+1}. ${phraseHtml(item.phrase)} · ${outcome}</summary>
+    ${answer?`<p><b>${record.tried?.length?'Первая попытка':'Твой ответ'}:</b> ${escape(answer)}</p>`:''}
+    <p><b>Правильный ответ:</b> ${escape(right)}</p><p>${escape(item.explain)}</p></details>`;
+}
+
+function summary(block) {
+  if (block === mix && !state.submitted) return topic(block);
+  const questions = block.questions;
+  const done = completed(questions);
+  const correct = correctCount(questions);
+  const next = blocks[blocks.indexOf(block)+1];
+  return `<section class="panel narrow"><p class="crumb">${escape(block.title)}</p>${title(block === mix?'Итог самопроверки':done === questions.length?'Блок завершён':'Результат по блоку')}
+    <div class="score-grid"><div class="score"><b>${done}/${questions.length}</b><span>Выполнено</span></div><div class="score"><b>${correct}</b><span>Верных ответов</span></div><div class="score"><b>${independent(questions)}</b><span>С первой попытки без подсказки</span></div></div>
+    <div class="action-row">${done < questions.length
+      ? button('Продолжить блок','start','btn primary',`data-id="${block.id}"`)
+      : next ? button('Следующая тема','topic','btn primary',`data-id="${next.id}"`) : button('Все результаты','report','btn primary')}
+    ${teacherReportButton()}</div>
+    ${questions.map((item,index) => isDone(item)?reviewRow(item,state.answers[item.id],index):'').join('')}
+    </section>`;
+}
+
+function retrySummary() {
+  const questions = retryQuestions();
+  const correct = questions.filter(item => state.retry.answers[item.id]?.correct).length;
+  return `<section class="panel narrow">${title('Работа над ошибками завершена')}<p class="lead">Верных ответов в повторе: ${correct} из ${questions.length}.</p>
+    <div class="action-row">${button('К результатам','report','btn primary')}</div>
+    ${questions.map((item,index) => reviewRow(item,state.retry.answers[item.id],index)).join('')}</section>`;
+}
+
+function render(focus=false, scrollFeedback=false) {
+  view = readRoute();
+  const practice = view.page === 'quiz' && !(completed(view.block.questions) === view.block.questions.length && state.cursors[view.block.id] == null)
+    || view.page === 'retry' && !state.retry.finished;
+  const views = {home, topic:()=>topic(view.block), quiz, report, summary:()=>summary(view.block), retry:()=>state.retry.finished?retrySummary():quiz()};
+  app.innerHTML = (storageError?'<p class="feedback warn" id="storage-warning" role="status">Браузер может не сохранить прогресс после закрытия страницы.</p>':'') + views[view.page]();
+  document.body.classList.toggle('in-quiz', practice);
+  footer.hidden = practice;
+  document.querySelector('#nav-home').setAttribute('aria-current', view.page === 'home' ? 'page' : 'false');
+  document.querySelector('#nav-report').setAttribute('aria-current', view.page === 'report' ? 'page' : 'false');
+  if (focus) {
+    live.textContent = '';
+    window.scrollTo(0,0);
+    document.querySelector('#page-title')?.focus({preventScroll:true});
+  }
+  if (scrollFeedback) {
+    const feedback = document.querySelector('#feedback');
+    if (feedback) {
+      live.textContent = feedback.innerText;
+      const dock = document.querySelector('.dock');
+      const limit = getComputedStyle(dock).position === 'fixed' ? dock.getBoundingClientRect().top : innerHeight;
+      const {top, bottom} = feedback.getBoundingClientRect();
+      if (top < 0 || bottom > limit) feedback.scrollIntoView({block:'center'});
+    }
+    const next = document.querySelector('#next-question');
+    if (next) {
+      feedback.focus({preventScroll:true});
+    } else {
+      const target = document.querySelector('#submit-answer:not(:disabled), .option input:not(:disabled):checked');
+      target?.focus({preventScroll:true});
+    }
+  }
+}
+
+function same(first, second) {
+  return first.length === second.length && first.every(value => second.includes(value));
+}
+
+function canCheck(item, record) {
+  const complete = item.fields ? record.selected.length === item.fields.length : record.selected.length > 0;
+  return complete && (!record.errors || !same(record.selected, record.tried));
+}
+
+function nextQuestion() {
+  const {repeat, block, index, questions, isMix, record} = quizContext();
+  if (!record.done) return;
+  if (index < questions.length - 1) {
+    if (repeat) state.retry.cursor = index + 1;
+    else state.cursors[block.id] = index + 1;
+    save();
+    render(true);
+    return;
+  }
+  if (repeat) {
+    state.retry.finished = true;
+    save();
+    render(true);
+  } else {
+    if (isMix) state.submitted = true;
+    delete state.cursors[block.id];
+    save();
+    go('otvety/' + block.id);
+  }
+}
+
+function checkAnswer() {
+  const {item, record, isMix, repeat, block, index} = quizContext();
+  if (record.done || !canCheck(item, record)) return;
+  if (!repeat) state.cursors[block.id] = index;
+  const correct = same(record.selected, item.correct);
+  if (!correct) {
+    record.errors++;
+    if (record.errors === 1) record.tried = [...record.selected];
+  }
+  record.correct = correct;
+  record.done = isMix || correct || record.errors >= 2;
+  save();
+  render(false, true);
+}
+
+function reportText() {
+  const name = state.student.name.trim().replace(/\s+/g,' ');
+  const done = completed(practiceItems);
+  const errors = errorItems();
+  const errorIds = new Set(errors.map(item => item.id));
+  const triedMix = mix.questions.filter(item => state.answers[item.id]?.done).length;
+  const lines = [
+    'Н и НН в прилагательных',
+    ...(name ? ['Ученик: ' + name] : []),
+    new Date().toLocaleDateString('ru-RU'),
+    '',
+    `Тренировка: выполнено ${done} из ${practiceItems.length}.`
+  ];
+  if (done) {
+    lines.push(`С первой попытки без подсказки: ${independent(practiceItems)} из ${done}.`);
+    lines.push(`Выполненных заданий с ошибкой: ${practiceItems.filter(item => errorIds.has(item.id)).length}.`);
+    lines.push('', 'По темам:');
+    for (const block of practiceBlocks) {
+      const completedInBlock = completed(block.questions);
+      if (!completedInBlock) continue;
+      const errorsInBlock = block.questions.filter(item => errorIds.has(item.id)).length;
+      const errorNote = errorsInBlock ? `, с ошибкой ${errorsInBlock}` : '';
+      lines.push(`• ${block.shortTitle} — ${completedInBlock}/${block.questions.length}, самостоятельно ${independent(block.questions)}${errorNote}.`);
+    }
+  }
+  const mixStatus = state.submitted
+    ? `верно ${correctCount(mix.questions)} из ${mix.questions.length}`
+    : hasDraft(mix) ? `ещё не сдана (проверено ${triedMix} из ${mix.questions.length})` : 'не начата';
+  lines.push('', `Самопроверка: ${mixStatus}.`);
+  if (state.retry) {
+    const checked = retryQuestions().filter(item => state.retry.answers[item.id]?.done);
+    if (checked.length) {
+      const right = checked.filter(item => state.retry.answers[item.id].correct).length;
+      lines.push(`Работа над ошибками: выполнено ${checked.length} из ${state.retry.ids.length}, верно ${right}.`);
+    }
+  }
+  return lines.join('\n');
+}
+
+function openTeacherReport() {
+  showDialog('Отчёт для преподавателя', `<div class="teacher-report">
+    <label class="report-field">Имя и фамилия (необязательно)<input class="report-input" id="teacher-report-name" value="${escape(state.student.name)}" maxlength="60" autocomplete="off"></label>
+    <textarea id="teacher-report-text" class="report-text" aria-label="Текст отчёта" readonly rows="8">${escape(reportText())}</textarea>
+    <div class="action-row">
+      ${button('Скопировать отчёт','copy-teacher-report','btn primary')}
+      ${button('Скачать TXT','download-teacher-report')}
+    </div>
+    <p class="report-status" role="status"></p></div>`);
+}
+
+async function copyTeacherReport() {
+  const status = dialog.querySelector('.report-status');
+  const preview = document.querySelector('#teacher-report-text');
+  try {
+    await navigator.clipboard.writeText(preview.value);
+    status.textContent = 'Отчёт скопирован.';
+  } catch {
+    preview.focus();
+    preview.select();
+    status.textContent = 'Текст выделен. Выбери «Копировать» или скачай TXT.';
+  }
+}
+
+function downloadFile(content, type, filename) {
+  const url = URL.createObjectURL(new Blob([content],{type}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+dialog.addEventListener('input', event => {
+  if (event.target.id !== 'teacher-report-name') return;
+  state.student.name = event.target.value;
+  save();
+  document.querySelector('#teacher-report-text').value = reportText();
+  dialog.querySelector('.report-status').textContent = '';
+});
+
+function showDialog(heading, content) {
+  document.querySelector('#dialog-title').textContent = heading;
+  document.querySelector('#dialog-content').innerHTML = content;
+  dialog.showModal();
+}
+
+app.addEventListener('change', event => {
+  const changed = event.target;
+  if (!(changed instanceof HTMLInputElement) || !changed.hasAttribute('data-response')) return;
+  const {item, record} = quizContext();
+  if (record.done) return;
+  const choices = [...app.querySelectorAll('input[data-response]')];
+  record.selected = choices.filter(input => input.checked).map(input => Number(input.value));
+  for (const input of choices) input.closest('label').classList.toggle('checked', input.checked);
+  document.querySelector('#submit-answer').disabled = !canCheck(item, record);
+  save();
+});
+
+document.addEventListener('click', event => {
+  const control = event.target.closest('button[data-action]');
+  if (!control) return;
+  const {action, id} = control.dataset;
+  switch (action) {
+    case 'home': go('temy'); break;
+    case 'report': go('resultaty'); break;
+    case 'topic': go('tema/' + id); break;
+    case 'summary': go('otvety/' + id); break;
+    case 'continue':
+    case 'start':
+      state.last = id;
+      save();
+      go('zadaniya/' + id);
+      break;
+    case 'answer': checkAnswer(); break;
+    case 'next': nextQuestion(); break;
+    case 'theme':
+      selectedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(themeKey, selectedTheme); } catch {}
+      applyTheme();
+      break;
+    case 'previous': {
+      const {block,index} = quizContext();
+      state.cursors[block.id] = Math.max(0,index-1);
+      save();
+      render(true);
+      break;
+    }
+    case 'hint': {
+      quizContext().record.hint = true;
+      save();
+      render(false,true);
+      break;
+    }
+    case 'rules': {
+      const {record} = quizContext();
+      if (!record.done) {
+        record.usedRule = true;
+        save();
+      }
+      showDialog('Памятка',rules(view.block));
+      break;
+    }
+    case 'retry':
+      if (!state.retry || state.retry.finished) state.retry = {ids:errorItems().map(item=>item.id), answers:{}, cursor:0, finished:false};
+      save();
+      go('povtor');
+      break;
+    case 'teacher-report': openTeacherReport(); break;
+    case 'copy-teacher-report': copyTeacherReport(); break;
+    case 'download-teacher-report':
+      downloadFile(reportText(),'text/plain;charset=utf-8','N_i_NN_otchet.txt');
+      break;
+    case 'offline':
+      downloadFile(pageSource,'text/html;charset=utf-8','N_i_NN_v_prilagatelnyh.html');
+      break;
+    case 'reset': showDialog('Сбросить прогресс?', '<p>Ответы, результаты и работа над ошибками удалятся в этом браузере.</p><div class="action-row">'+button('Сбросить прогресс','confirm-reset','btn primary')+'</div>'); break;
+    case 'confirm-reset':
+      state = empty();
+      save();
+      dialog.close();
+      go('temy');
+      break;
+  }
+});
+
+systemTheme.addEventListener('change', () => { if (!selectedTheme) applyTheme(); });
+window.addEventListener('hashchange',()=>render(true));
+applyTheme();
+render();
+
+</script>
+</body>
+</html>
