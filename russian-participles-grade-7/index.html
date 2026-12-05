@@ -3,16 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f5fb">
 <meta name="description" content="Тренажёр по причастиям для 7 класса. Повтори признаки глагола, суффиксы причастий и правописание Н и НН.">
 <title>Причастия · Тренажёр для 7 класса</title>
+<script>
+const themeKey = 'russian-participles-grade7-theme';
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let selectedTheme = null;
+try {
+  const savedTheme = localStorage.getItem(themeKey);
+  if (savedTheme === 'light' || savedTheme === 'dark') selectedTheme = savedTheme;
+} catch {}
+function applyTheme() {
+  const dark = (selectedTheme || (systemTheme.matches ? 'dark' : 'light')) === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#111725' : '#f3f5fb';
+  const control = document.querySelector('#theme-toggle');
+  if (control) {
+    control.setAttribute('aria-pressed', String(dark));
+    control.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    control.querySelector('.theme-icon').textContent = dark ? '☀' : '☾';
+  }
+}
+applyTheme();
+</script>
 <style>
 :root {
   font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #17243b; background: #f3f5fb; color-scheme: light;
+  color: var(--ink); background: var(--canvas); color-scheme: light;
   --ink: #17243b; --muted: #516079; --line: #dce2ef; --blue: #3049b5; --blue-deep: #243990;
-  --paper: #fff; --mint: #b7f6d4; --ring: #526ceb;
+  --canvas: #f3f5fb; --paper: #fff; --mint: #b7f6d4; --ring: #526ceb;
+  --surface-tint: #edf1ff; --surface-hover: #e6ebff; --surface-disabled: #e8ecf7;
+  --tint-text: #21346d; --strong-accent: #233781; --mark: #cfdbff;
+  --interactive-line: #cbd4e7; --selected-line: #6074d0; --progress-fill: #3d56ca;
+  --correct-bg: #e5f7ed; --correct-text: #134d38; --correct-line: #5da985;
+  --wrong-bg: #fff1f3; --wrong-text: #842735; --wrong-line: #bd6b73;
+  --hint-bg: #fff2dd; --hint-text: #664518;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf1ff; --muted: #aebbd7; --line: #36435b; --blue: #4662c7; --blue-deep: #b9c9ff;
+  --canvas: #111725; --paper: #1b2435; --ring: #a5b6ff;
+  --surface-tint: #263353; --surface-hover: #2c3a5b; --surface-disabled: #263048;
+  --tint-text: #e1e9ff; --strong-accent: #c4d2ff; --mark: #415386;
+  --interactive-line: #51617b; --selected-line: #a0b2ff; --progress-fill: #91a5ff;
+  --correct-bg: #19392f; --correct-text: #aaf0ce; --correct-line: #62bb95;
+  --wrong-bg: #3c2631; --wrong-text: #ffb9c3; --wrong-line: #bc7181;
+  --hint-bg: #3b3024; --hint-text: #ffdfa4;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 0; }
@@ -23,14 +61,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
 .wrap { width: min(1056px, calc(100% - 48px)); margin-inline: auto; }
-header { background: #f3f5fb; }
+header { background: var(--canvas); }
 .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 11px; background: none; border: 0; color: var(--ink); padding: 0; text-align: left; min-height: 44px; }
 .brand-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #233781; color: #fff; font: bold 1.15rem Georgia, serif; }
 .brand-name { font-weight: 780; letter-spacing: -.025em; }
 .tabs { display: flex; align-items: center; gap: 4px; }
 .tab { min-height: 44px; padding: 7px 14px; border: 0; color: var(--muted); background: transparent; border-radius: 10px; font-size: .9rem; font-weight: 680; }
-.tab[aria-current="page"] { color: #283d9b; background: #e6ebff; }
+.tab[aria-current="page"], .theme-toggle:hover { color: var(--strong-accent); background: var(--surface-hover); }
+.theme-toggle { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-width: 44px; margin-inline-start: 4px; padding-block: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.theme-icon { display: inline-block; font-size: 1.25rem; line-height: 1; }
 main { padding-bottom: 34px; }
 .hero { position: relative; overflow: hidden; border-radius: 26px; background: #233781; color: white; padding: 38px 44px 40px; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); align-items: center; gap: 30px; }
 .hero:before { content: ""; z-index: -1; position: absolute; inset: 0 0 0 45%; opacity: .43; background: radial-gradient(ellipse at 86% 30%, #637ffd 0%, transparent 68%); }
@@ -48,30 +88,30 @@ h1, .serif { font: 700 clamp(2.15rem, 5vw, 4.65rem)/1.04 Georgia, "Times New Rom
 .hero-example b { color: var(--mint); }
 .progress-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin-top: 18px; padding: 15px 20px; display: grid; grid-template-columns: auto minmax(70px,1fr) auto; gap: 15px; align-items: center; }
 .progress-card strong { font-size: .92rem; }
-progress { appearance: none; border: 0; display: block; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; background: #e5eafa; }
-progress::-webkit-progress-bar { background: #e5eafa; border-radius: 99px; }
-progress::-webkit-progress-value { background: #3d56ca; border-radius: 99px; }
-progress::-moz-progress-bar { background: #3d56ca; border-radius: 99px; }
+progress { appearance: none; border: 0; display: block; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-hover); }
+progress::-webkit-progress-bar { background: var(--surface-hover); border-radius: 99px; }
+progress::-webkit-progress-value { background: var(--progress-fill); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--progress-fill); border-radius: 99px; }
 .counter { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 28px 0 12px; }
 .section-head h2 { font-size: 1.36rem; letter-spacing: -.025em; }
 .section-head p { font-size: .88rem; color: var(--muted); }
 .modules { display: grid; gap: 9px; }
 .module { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 19px; color: var(--ink); }
-.module:hover, .option:not(:disabled):hover { border-color: #8394e0; }
-.module-num { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; font-weight: 800; color: #354eaf; background: #eaf0ff; }
-.module.done .module-num { background: #dbf5e8; color: #166346; }
+.module:hover, .option:not(:has(input:disabled)):hover { border-color: var(--selected-line); }
+.module-num { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; font-weight: 800; color: var(--strong-accent); background: var(--surface-tint); }
+.module.done .module-num { background: var(--correct-bg); color: var(--correct-text); }
 .module-info { display: grid; gap: 3px; flex: 1; min-width: 0; }
 .module-title { font-weight: 760; line-height: 1.25; }
 .module-info small { color: var(--muted); font-size: .85rem; }
 .module-status { color: var(--blue-deep); font-size: .85rem; font-weight: 680; }
 .btn { min-height: 50px; border-radius: 12px; border: 1px solid var(--line); padding: 10px 20px; color: var(--ink); background: var(--paper); font-weight: 740; text-align: center; }
-.btn:hover { background: #f2f5ff; }
+.btn:hover { background: var(--surface-tint); }
 .btn.primary { background: var(--blue); border-color: var(--blue); color: white; }
-.btn.primary:hover { background: var(--blue-deep); }
-.btn.primary:disabled { background: #e8ecf7; border-color: #e8ecf7; color: #596584; }
+.btn.primary:hover { filter: brightness(1.12); }
+.btn.primary:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--muted); }
 .text-btn { min-height: 44px; border: 0; border-radius: 9px; background: transparent; padding: 7px 9px; color: var(--blue-deep); font-weight: 680; text-align: left; }
-.text-btn:hover { background: #e9edfc; }
+.text-btn:hover { background: var(--surface-hover); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; padding: 0 0 16px; }
 footer .text-btn { font-size: .88rem; }
 .narrow { width: min(100%, 680px); margin-inline: auto; }
@@ -80,9 +120,9 @@ footer .text-btn { font-size: .88rem; }
 .panel .lead { margin-top: 10px; color: var(--muted); }
 .action-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
 .rules { display: grid; gap: 8px; margin-top: 19px; }
-.rule { padding: 12px 15px; border-radius: 12px; background: #f1f4ff; }
+.rule { padding: 12px 15px; border-radius: 12px; background: var(--surface-tint); }
 .rule h3 { font-size: 1rem; margin-bottom: 3px; }
-.rule p { color: #354460; }
+.rule p { color: var(--tint-text); }
 .crumb { color: var(--muted); font-size: .86rem; font-weight: 700; margin-bottom: 6px; }
 .quiz { padding-top: 6px; }
 .quiz-meta { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
@@ -90,43 +130,47 @@ footer .text-btn { font-size: .88rem; }
 .quiz-meta span:last-child { white-space: nowrap; }
 .quiz > progress { margin-bottom: 13px; }
 .question h1 { font: 760 clamp(1.17rem, 3.2vw, 1.5rem)/1.26 system-ui, sans-serif; letter-spacing: -.025em; }
-.phrase { margin: 13px 0; background: #edf1ff; color: #21346d; border-radius: 13px; padding: 13px 15px; font-weight: 690; font-size: clamp(1rem, 2.8vw, 1.24rem); overflow-wrap: anywhere; }
-.phrase mark { color: #21346d; background: #cfdbff; border-radius: 4px; padding-inline: 3px; }
+.phrase { margin: 13px 0; background: var(--surface-tint); color: var(--tint-text); border-radius: 13px; padding: 13px 15px; font-weight: 690; font-size: clamp(1rem, 2.8vw, 1.24rem); overflow-wrap: anywhere; }
+.phrase mark { color: var(--tint-text); background: var(--mark); border-radius: 4px; padding-inline: 3px; }
 .options { display: grid; gap: 8px; }
 .options.short { grid-template-columns: repeat(2, minmax(0,1fr)); }
-.option { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 49px; padding: 10px 12px; border: 1px solid #cbd4e7; border-radius: 12px; text-align: left; color: var(--ink); background: white; line-height: 1.3; cursor: pointer; touch-action: manipulation; }
+.option { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 49px; padding: 10px 12px; border: 1px solid var(--interactive-line); border-radius: 12px; text-align: left; color: var(--ink); background: var(--paper); line-height: 1.3; cursor: pointer; touch-action: manipulation; }
 .option input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; accent-color: var(--blue); }
 .option span { min-width: 0; overflow-wrap: anywhere; }
-.option.checked { border-color: #6074d0; background: #edf1ff; }
-.option.good { border-color: #5da985; background: #e5f7ed; }
-.option.bad { border-color: #bd6b73; background: #fff1f3; }
+.option.checked { border-color: var(--selected-line); background: var(--surface-tint); }
+.option.good { border-color: var(--correct-line); background: var(--correct-bg); color: var(--correct-text); }
+.option.bad { border-color: var(--wrong-line); background: var(--wrong-bg); color: var(--wrong-text); }
 .option:has(input:disabled) { cursor: default; }
 .option:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
 .option input:focus-visible { outline: 0; }
 .tip-button { margin-top: 4px; }
-.feedback { border-radius: 12px; margin-top: 12px; padding: 11px 13px; background: #edf1ff; color: #24356b; scroll-margin-bottom: 100px; }
+.feedback { border-radius: 12px; margin-top: 12px; padding: 11px 13px; background: var(--surface-tint); color: var(--tint-text); }
 .feedback strong { display: block; margin-bottom: 2px; }
-.feedback.good { background: #e5f7ed; color: #134d38; }
-.feedback.warn { background: #fff2dd; color: #664518; }
+.verdict { border: 1px solid; margin: 0 0 12px; }
+.verdict strong { display: flex; align-items: baseline; gap: 8px; font-size: 1.13rem; }
+.verdict strong:last-child { margin-bottom: 0; }
+.feedback.good { background: var(--correct-bg); color: var(--correct-text); border-color: var(--correct-line); }
+.feedback.bad { background: var(--wrong-bg); color: var(--wrong-text); border-color: var(--wrong-line); }
+.feedback.warn { background: var(--hint-bg); color: var(--hint-text); }
 .dock { display: flex; gap: 9px; margin-top: 15px; }
 .dock .primary { flex: 1; }
 .score-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 18px; }
-.score { background: #edf1ff; padding: 11px; border-radius: 12px; }
-.score b { display: block; color: #233781; font-size: clamp(1.2rem,4vw,1.75rem); line-height: 1.2; }
-.score span { color: #40506e; font-size: .82rem; overflow-wrap: anywhere; }
+.score { background: var(--surface-tint); padding: 11px; border-radius: 12px; }
+.score b { display: block; color: var(--strong-accent); font-size: clamp(1.2rem,4vw,1.75rem); line-height: 1.2; }
+.score span { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
 .report-list { list-style: none; margin: 17px 0 0; padding: 0; }
 .report-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .review { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .review summary { cursor: pointer; font-weight: 690; min-height: 32px; }
 .review p + p { margin-top: 6px; }
-dialog { width: min(calc(100% - 24px), 610px); max-height: 85dvh; padding: 22px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: #fff; }
+dialog { width: min(calc(100% - 24px), 610px); max-height: 85dvh; padding: 22px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--paper); }
 dialog::backdrop { background: #141d3b88; }
 .dialog-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .dialog-head h2 { font-size: 1.3rem; }
 .dialog-head button { padding-inline: 6px; }
 dialog p { margin-top: 8px; }
 .skip { position: absolute; transform: translateY(-130%); }
-.skip:focus { position: fixed; top: 3px; left: 3px; transform: none; z-index: 4; background: white; padding: 8px; }
+.skip:focus { position: fixed; top: 3px; left: 3px; transform: none; z-index: 4; color: var(--ink); background: var(--paper); padding: 8px; }
 #storage-warning { margin-bottom: 8px; }
 @media (max-width: 650px) {
   .wrap { width: calc(100% - 24px); }
@@ -152,9 +196,12 @@ dialog p { margin-top: 8px; }
   .question { padding: 14px 12px 11px; }
   .quiz-meta { font-size: .81rem; }
   .quiz { padding-top: 0; }
-  .dock { position: fixed; inset: auto 0 0; z-index: 2; background: #f3f5fb; border-top: 1px solid var(--line); margin: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
+  .dock { position: fixed; inset: auto 0 0; z-index: 2; background: var(--canvas); border-top: 1px solid var(--line); margin: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
   body.in-quiz main { padding-bottom: calc(83px + env(safe-area-inset-bottom)); }
   .action-row > .btn { flex: 1 1 auto; }
+}
+@media (max-width: 400px) {
+  .brand-name { display: none; }
 }
 @media (max-width: 355px) {
   .wrap { width: calc(100% - 18px); }
@@ -169,6 +216,7 @@ dialog p { margin-top: 8px; }
 <nav class="tabs" aria-label="Навигация">
 <button class="tab" type="button" data-action="home" id="nav-home">Темы</button>
 <button class="tab" type="button" data-action="report" id="nav-report">Результаты</button>
+<button class="tab theme-toggle" type="button" data-action="theme" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"><span class="theme-icon" aria-hidden="true">☾</span>Тема</button>
 </nav>
 </div></header>
 <main id="app" class="wrap" tabindex="-1"></main>
@@ -311,7 +359,7 @@ const blocks = [
     ]
   },
   {
-    id:'mix', title:'Смешанная самопроверка', subtitle:'Проверь все темы. Ответы и объяснения откроются после сдачи.', time:'5–7 мин',
+    id:'mix', title:'Смешанная самопроверка', subtitle:'Проверь все темы. После каждого ответа увидишь, верен ли он. Разбор откроется после сдачи.', time:'5–7 мин',
     rules:[],
     questions:[
       q('Отметь все глаголы, от которых образуется страдательное причастие прошедшего времени', 'Выбери все подходящие ответы.', ['разбудить','проснуться','посадить','подняться'], [0,2], 'Проверь, к каким глаголам можно присоединить дополнение без предлога.', 'Разбудить (кого?) ребёнка → разбуженный. Посадить (что?) дерево → посаженное. Проснуться и подняться — возвратные непереходные глаголы.'),
@@ -416,7 +464,7 @@ function home() {
 function topic(block) {
   const done = completed(block.questions);
   const full = done === block.questions.length;
-  const content = block.rules.length ? rules(block) : `<div class="feedback">Выполни все задания и нажми «Сдать». После этого откроются результат и разбор.</div>`;
+  const content = block.rules.length ? rules(block) : `<div class="feedback">Выполни все задания и нажми «Сдать». Тогда увидишь общий результат и объяснения.</div>`;
   return `<section class="narrow panel"><p class="crumb">${detail(block)}</p>${title(block.title)}
     <p class="lead">${escape(block.subtitle)}</p>${content}
     <div class="action-row">${button(full ? 'Открыть разбор' : done || hasDraft(block) ? 'Продолжить' : 'Начать задания', full?'summary':'start','btn primary',`data-id="${block.id}"`)}</div></section>`;
@@ -439,45 +487,54 @@ function quizContext() {
   return {repeat, block, questions, isMix, records, index, item, record};
 }
 
-function optionsHtml(item, record, showFeedback) {
+function optionsHtml(item, record, isMix) {
   return `<div class="options ${item.options.every(option => option.length <= 6) ? 'short':''}" role="group" aria-labelledby="page-title">${item.options.map((option, index) => {
     const checked = record.selected.includes(index);
-    const good = showFeedback && item.correct.includes(index);
-    const bad = showFeedback && checked && !good;
+    const good = record.done && item.correct.includes(index) && (!isMix || record.correct);
+    const bad = record.done && checked && !good && !isMix;
     return `<label class="option ${checked?'checked':''} ${good?'good':bad?'bad':''}">
-      <input type="${item.correct.length>1?'checkbox':'radio'}" name="answer" value="${index}" ${checked?'checked':''} ${showFeedback?'disabled':''}>
+      <input type="${item.correct.length>1?'checkbox':'radio'}" name="answer" value="${index}" ${checked?'checked':''} ${record.done?'disabled':''}>
       <span>${escape(option)}${good?' <strong>✓</strong>':bad?' <strong>✗</strong>':''}</span></label>`;
   }).join('')}</div>`;
 }
 
-function feedbackHtml(item, record, isMix, repeat) {
-  if (isMix) return '';
-  if (record.done) {
-    const display = record.correct ? 'Верно' : 'Разбор';
-    const answer = item.correct.map(index => item.options[index]).join(' · ');
-    return `<div class="feedback ${record.correct?'good':'warn'}" id="feedback"><strong>${display}${record.correct?'':': '+escape(answer)}</strong><p>${escape(item.explain)}</p></div>`;
-  }
+function verdictHtml(item, record, isMix) {
+  if (!record.done) return '';
+  const label = record.correct ? 'Верно!' : 'Неверно';
+  const symbol = record.correct ? '✓' : '✕';
+  const answer = !isMix && !record.correct ? item.correct.map(index => item.options[index]).join(' · ') : '';
+  return `<div class="feedback verdict ${record.correct?'good':'bad'}" id="feedback" tabindex="-1">
+    <strong><span aria-hidden="true">${symbol}</span>${label}</strong>
+    ${answer?`<p><b>Правильный ответ:</b> ${escape(answer)}</p>`:''}
+    ${isMix?'':`<p>${escape(item.explain)}</p>`}
+    </div>`;
+}
+
+function hintHtml(item, record, isMix) {
+  if (record.done || isMix) return '';
   if (record.hint || record.errors) {
     return `<div class="feedback ${record.errors?'warn':''}" id="feedback"><strong>${record.errors?'Попробуй ещё раз':'Подсказка'}</strong><p>${escape(item.hint)}</p></div>`;
   }
-  return !repeat || item.hint ? button('Подсказка','hint','text-btn tip-button') : '';
+  return button('Подсказка','hint','text-btn tip-button');
 }
 
 function quiz() {
   const {repeat, block, questions, isMix, index, item, record} = quizContext();
   if (!repeat && (isMix ? state.submitted : completed(questions) === questions.length && state.cursors[block.id] == null)) return summary(block);
   const atEnd = index === questions.length - 1;
-  const label = isMix ? (atEnd?'Сдать':'Дальше') : record.done ? (atEnd?'К результату':'Дальше') : 'Проверить';
-  const enabled = (record.done && !isMix) || (record.selected.length > 0 && (isMix || !record.errors || !same(record.selected, record.tried)));
+  const answerButton = record.done
+    ? button(atEnd ? (isMix?'Сдать':'К результату') : 'Дальше', 'next', 'btn primary', 'id="next-question"')
+    : button('Проверить','answer','btn primary',`id="submit-answer" ${canCheck(record)?'':'disabled'}`);
   const extra = (!isMix && !repeat) ? button('Памятка','rules') : isMix && index > 0 ? button('Назад','previous') : '';
   return `<section class="quiz narrow"><div class="quiz-meta"><span>${escape(repeat?'Работа над ошибками':block.title)}</span><span>${index+1} из ${questions.length}</span></div>
     ${progress(index+1, questions.length,'Текущее задание')}
     <section class="question panel">${title(item.prompt)}
     <p class="phrase">${phraseHtml(item.phrase)}</p>
-    ${optionsHtml(item, record, record.done && !isMix)}
-    ${feedbackHtml(item, record, isMix, repeat)}
+    ${verdictHtml(item, record, isMix)}
+    ${optionsHtml(item, record, isMix)}
+    ${hintHtml(item, record, isMix)}
     </section>
-    <div class="dock" aria-label="Действия с заданием">${extra}${button(label,'answer','btn primary',`id="submit-answer" ${enabled?'':'disabled'}`)}</div></section>`;
+    <div class="dock" aria-label="Действия с заданием">${extra}${answerButton}</div></section>`;
 }
 
 function report() {
@@ -533,6 +590,7 @@ function render(focus=false, scrollFeedback=false) {
   document.querySelector('#nav-home').setAttribute('aria-current', view.page === 'home' ? 'page' : 'false');
   document.querySelector('#nav-report').setAttribute('aria-current', view.page === 'report' ? 'page' : 'false');
   if (focus) {
+    live.textContent = '';
     window.scrollTo(0,0);
     document.querySelector('#page-title')?.focus({preventScroll:true});
   }
@@ -542,10 +600,16 @@ function render(focus=false, scrollFeedback=false) {
       live.textContent = feedback.innerText;
       const dock = document.querySelector('.dock');
       const limit = getComputedStyle(dock).position === 'fixed' ? dock.getBoundingClientRect().top : innerHeight;
-      if (feedback.getBoundingClientRect().bottom > limit) feedback.scrollIntoView({block:'end'});
+      const {top, bottom} = feedback.getBoundingClientRect();
+      if (top < 0 || bottom > limit) feedback.scrollIntoView({block:'center'});
     }
-    const target = document.querySelector('#submit-answer:not(:disabled)') || document.querySelector('.option input:not(:disabled):checked');
-    target?.focus({preventScroll:true});
+    const next = document.querySelector('#next-question');
+    if (next) {
+      feedback.focus({preventScroll:true});
+    } else {
+      const target = document.querySelector('#submit-answer:not(:disabled), .option input:not(:disabled):checked');
+      target?.focus({preventScroll:true});
+    }
   }
 }
 
@@ -553,8 +617,13 @@ function same(first, second) {
   return first.length === second.length && first.every(value => second.includes(value));
 }
 
-function nextQuestion(context) {
-  const {repeat, block, index, questions, isMix} = context;
+function canCheck(record) {
+  return record.selected.length > 0 && (!record.errors || !same(record.selected, record.tried));
+}
+
+function nextQuestion() {
+  const {repeat, block, index, questions, isMix, record} = quizContext();
+  if (!record.done) return;
   if (index < questions.length - 1) {
     if (repeat) state.retry.cursor = index + 1;
     else state.cursors[block.id] = index + 1;
@@ -575,21 +644,16 @@ function nextQuestion(context) {
 }
 
 function checkAnswer() {
-  const context = quizContext();
-  const {item, record, isMix} = context;
-  if (record.done && !isMix) return nextQuestion(context);
-  if (!record.selected.length || (record.errors && !isMix && same(record.tried, record.selected))) return;
+  const {item, record, isMix, repeat, block, index} = quizContext();
+  if (record.done || !canCheck(record)) return;
+  if (!repeat) state.cursors[block.id] = index;
   const correct = same(record.selected, item.correct);
-  if (isMix) {
-    Object.assign(record, {done:true, correct, errors:correct ? 0 : 1, tried:correct ? [] : [...record.selected]});
-    return nextQuestion(context);
-  }
   if (!correct) {
     record.errors++;
     if (record.errors === 1) record.tried = [...record.selected];
   }
   record.correct = correct;
-  record.done = correct || record.errors >= 2;
+  record.done = isMix || correct || record.errors >= 2;
   save();
   render(false, true);
 }
@@ -602,11 +666,12 @@ function showDialog(heading, content) {
 
 app.addEventListener('change', event => {
   if (!(event.target instanceof HTMLInputElement) || event.target.name !== 'answer') return;
-  const {record, isMix} = quizContext();
+  const {record} = quizContext();
+  if (record.done) return;
   const choices = [...app.querySelectorAll('input[name="answer"]')];
   record.selected = choices.filter(input => input.checked).map(input => Number(input.value));
   for (const input of choices) input.closest('label').classList.toggle('checked', input.checked);
-  document.querySelector('#submit-answer').disabled = !record.selected.length || !isMix && record.errors > 0 && same(record.tried, record.selected);
+  document.querySelector('#submit-answer').disabled = !canCheck(record);
   save();
 });
 
@@ -626,6 +691,12 @@ document.addEventListener('click', event => {
       go('zadaniya/' + id);
       break;
     case 'answer': checkAnswer(); break;
+    case 'next': nextQuestion(); break;
+    case 'theme':
+      selectedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(themeKey, selectedTheme); } catch {}
+      applyTheme();
+      break;
     case 'previous': {
       const {block,index} = quizContext();
       state.cursors[block.id] = Math.max(0,index-1);
@@ -674,7 +745,9 @@ document.addEventListener('click', event => {
   }
 });
 
+systemTheme.addEventListener('change', () => { if (!selectedTheme) applyTheme(); });
 window.addEventListener('hashchange',()=>render(true));
+applyTheme();
 render();
 
 </script>
